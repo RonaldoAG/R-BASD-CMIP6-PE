@@ -2,8 +2,8 @@
 title: "Descarga y Procesamiento Espacial del Producto Climático BASD-CMIP6-PE en R"
 subtitle: "Guía Técnica y Metodológica de la Librería basdcmip6pe (v0.2.0)"
 author:
-  - "Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)"
-  - "Harold Llauca Soto (hllauca@gmail.com)"
+  - "Ronaldo Anticona Guillen"
+  - "Harold Llauca Soto"
 date: today
 toc-title: "Tabla de contenidos"
 format:
@@ -32,7 +32,7 @@ execute:
 
 # Introducción y Alcance
 
-## Rol de la Librería `basdcmip6pe` en R
+## Rol de la Librería `basdcmip6pe`
 
 El paquete **`basdcmip6pe`** (v0.2.0) es una librería cliente en R desarrollada específicamente para **consultar, planificar, descargar y recortar espacialmente** los archivos del producto hidroclimático **BASD-CMIP6-PE**. Es importante precisar que esta librería **no genera proyecciones climáticas ni ejecuta algoritmos de ajuste de sesgo o reducción de escala estadística**; su propósito es facilitar el acceso programático reproducible al repositorio oficial donde dicho conjunto de datos ya se encuentra publicado, automatizando la extracción por puntos o cuencas hidrográficas y estandarizando los archivos NetCDF resultantes bajo las convenciones **CF-1.7**.
 
@@ -272,24 +272,6 @@ plot(cuenca, col = "#e8f1f5", border = "#1f4e78", lwd = 1.4,
      main = "Cuenca del río Piura y punto de extracción (EPSG:4326)")
 points(-80.63, -5.19, pch = 19, col = "#c0392b", cex = 1.1)
 ```
-
-
-Resolución temporal: diaria (1850-2100)
-
-Resolución espacial: Perú / Ecuador - 0.1° (10km) 
-
-Variable: Precipitation (pr), temperatura mínima (tasmin), temperatura media (tas), temperatura máxima(tasmax)
-
-Modelo: CanESM5, Escenario: SSP3-7.0, Variable: Precipitación
-
-NetCDF General 
-
-/
-
-
-NetCDF en ámbito específico 
-(Cuenca del río Piura)
-
 
 
 # Referencias
