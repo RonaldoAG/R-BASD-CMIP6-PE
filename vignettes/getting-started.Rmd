@@ -1,6 +1,6 @@
 ---
 title: "Getting Started with basdcmip6pe"
-author: "Ronaldo Anticona Guillen and Harold Llauca Soto"
+author: "Ronaldo Anticona Guillen (ronaldoag1007@gmail.com) and Harold Llauca Soto (hllauca@gmail.com)"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Getting Started with basdcmip6pe}

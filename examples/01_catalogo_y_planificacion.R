@@ -1,6 +1,7 @@
 # ------------------------------------------------------------------------------
 # Proyecto : BASD-CMIP6-PE (paquete R: basdcmip6pe)
-# Autores  : Ronaldo Anticona Guillen y Harold Llauca Soto
+# Autores  : Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)
+#            Harold Llauca Soto (hllauca@gmail.com)
 # Ejemplo 1: Consulta del catálogo remoto y planificación temporal multi-período
 # ------------------------------------------------------------------------------
 

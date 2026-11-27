@@ -1,6 +1,7 @@
 # ------------------------------------------------------------------------------
 # Proyecto : BASD-CMIP6-PE (paquete R: basdcmip6pe v0.2.0)
-# Autores  : Ronaldo Anticona Guillen y Harold Llauca Soto
+# Autores  : Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)
+#            Harold Llauca Soto (hllauca@gmail.com)
 # Dominio  : Perú y Ecuador (19°S–2°N, 82°W–67°W, 0.1°, diario, EPSG:4326)
 # Propósito: Secuencia demostrativa local y remota del flujo de trabajo S3
 # ------------------------------------------------------------------------------

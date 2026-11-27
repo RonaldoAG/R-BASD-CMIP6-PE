@@ -5,6 +5,7 @@ author:
   - "Ronaldo Anticona Guillen"
   - "Harold Llauca Soto"
 date: today
+toc-title: "Tabla de contenidos"
 format:
   html:
     toc: true
@@ -31,20 +32,23 @@ execute:
 
 # Introducción y Alcance
 
-## Rol de la Librería `basdcmip6pe`
+## Rol de la Librería `basdcmip6pe` en R
 
 El paquete **`basdcmip6pe`** (v0.2.0) es una librería cliente en R desarrollada específicamente para **consultar, planificar, descargar y recortar espacialmente** los archivos del producto hidroclimático **BASD-CMIP6-PE**. Es importante precisar que esta librería **no genera proyecciones climáticas ni ejecuta algoritmos de ajuste de sesgo o reducción de escala estadística**; su propósito es facilitar el acceso programático reproducible al repositorio oficial donde dicho conjunto de datos ya se encuentra publicado, automatizando la extracción por puntos o cuencas hidrográficas y estandarizando los archivos NetCDF resultantes bajo las convenciones **CF-1.7**.
 
-## El Conjunto de Datos Climáticos BASD-CMIP6-PE
+## Datos Climáticos BASD-CMIP6-PE
 
 **BASD-CMIP6-PE** (*Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador*) es un conjunto de datos grillados diarios de alta resolución (`0.1°`, ~10 km) elaborado en el *Potsdam Institute for Climate Impact Research* (PIK) dentro del proyecto *Brazil East Africa Peru India Climate Capacities* (**B-EPICC**), publicado en *GFZ Data Services* por Fernandez-Palomino et al. (2023; [DOI: 10.5880/pik.2023.001](https://doi.org/10.5880/pik.2023.001)) y documentado científicamente en *Scientific Data* por Fernandez-Palomino et al. (2024; [DOI: 10.1038/s41597-023-02863-z](https://doi.org/10.1038/s41597-023-02863-z)).
 
 De acuerdo con sus autores, la construcción y validación del producto se sustenta en los siguientes componentes metodológicos:
 
-- **Modelos climáticos globales (10 GCM de CMIP6)**: integra las simulaciones históricas (`1850–2014`) y proyecciones futuras (`2015–2100`) bajo tres trayectorias socioeconómicas compartidas (`SSP1-2.6`, `SSP3-7.0` y `SSP5-8.5`) de diez modelos: `CanESM5`, `IPSL-CM6A-LR`, `UKESM1-0-LL`, `CNRM-CM6-1`, `CNRM-ESM2-1`, `MIROC6`, `GFDL-ESM4`, `MRI-ESM2-0`, `MPI-ESM1-2-HR` y `EC-Earth3`.
-- **Ajuste de sesgo y reducción de escala (`ISIMIP3BASD`)**: las salidas originales de los GCM fueron procesadas mediante el método de ajuste de sesgo preservador de tendencias y reducción estadística de escala **BASD** (*Bias Adjustment and Statistical Downscaling*, implementado con el software `ISIMIP3BASD v2.5.1`; Lange, 2019, 2021), diseñado para corregir sesgos sistemáticos en distintos cuantiles preservando las señales de cambio climático y la representación de eventos extremos.
-- **Bases observacionales regionales de referencia**: para capturar la marcada variabilidad topográfica e hidroclimática de los Andes, la costa pacífica y la vertiente amazónica, el procedimiento utilizó como referencia observacional grillada el producto **RAIN4PE** para la precipitación diaria (Fernández-Palomino et al., 2022) y **PISCO-temperatura** para las temperaturas extremas y media del aire (Huerta et al., 2018).
-- **Evaluación hidroclimática**: Fernandez-Palomino et al. (2024) evaluaron el desempeño de `BASD-CMIP6-PE` tanto frente a observaciones meteorológicas como mediante modelación hidrológica en cuencas peruanas y ecuatorianas durante el período histórico. Sus resultados demostraron reducciones significativas del sesgo respecto a los GCM sin corregir en valores medios, extremos y regímenes estacionales, así como una adecuada simulación de caudales medios, bajos y altos para estudios de recursos hídricos, agricultura y extremos hidrológicos.
+- Integra las simulaciones históricas (`1850–2014`) y proyecciones futuras (`2015–2100`) bajo tres trayectorias socioeconómicas compartidas (`SSP1-2.6`, `SSP3-7.0` y `SSP5-8.5`) de diez modelos: `CanESM5`, `IPSL-CM6A-LR`, `UKESM1-0-LL`, `CNRM-CM6-1`, `CNRM-ESM2-1`, `MIROC6`, `GFDL-ESM4`, `MRI-ESM2-0`, `MPI-ESM1-2-HR` y `EC-Earth3`.
+
+- Las salidas originales de los GCM fueron procesadas mediante el método de ajuste de sesgo preservador de tendencias y reducción estadística de escala **BASD** (*Bias Adjustment and Statistical Downscaling*, implementado con el software `ISIMIP3BASD v2.5.1`; Lange, 2019, 2021), diseñado para corregir sesgos sistemáticos en distintos cuantiles preservando las señales de cambio climático y la representación de eventos extremos.
+
+- Para capturar la marcada variabilidad topográfica e hidroclimática de los Andes, la costa pacífica y la vertiente amazónica, el procedimiento utilizó como referencia observacional grillada el producto **RAIN4PE** para la precipitación diaria (Fernández-Palomino et al., 2022) y **PISCO-temperatura** para las temperaturas extremas y media del aire (Huerta et al., 2018).
+
+- Fernandez-Palomino et al. (2024) evaluaron el desempeño de `BASD-CMIP6-PE` tanto frente a observaciones meteorológicas como mediante modelación hidrológica en cuencas peruanas y ecuatorianas durante el período histórico. Sus resultados demostraron reducciones significativas del sesgo respecto a los GCM sin corregir en valores medios, extremos y regímenes estacionales, así como una adecuada simulación de caudales medios, bajos y altos para estudios de recursos hídricos, agricultura y extremos hidrológicos.
 
 ## Especificaciones Técnicas del Dominio
 
@@ -62,11 +66,7 @@ Durante el diseño de `basdcmip6pe` se evaluó la extracción directa de series 
 
 Por este motivo, el paquete desacopla la consulta y planificación lógica de la transferencia física: descarga únicamente los bloques decenales requeridos verificando su tamaño remoto mediante cabeceras HTTP `HEAD`, ejecuta el recorte espacial en disco local y estandariza cada archivo exportado bajo las convenciones **CF-1.7**:
 
-$$\text{NetCDF Remoto (PIK Potsdam)} \longrightarrow \text{basdcmip6pe (Descarga + Recorte + CF-1.7)} \longrightarrow \text{NetCDF Local Interoperable}$$
-
-Al escribir el subconjunto, el motor interno limpia las etiquetas GDAL heredadas del archivo fuente —incluidos caracteres de unidades en codificación Latin-1 (`\xb0`) que originan errores de cadena multibyte en sesiones UTF-8 de R $\ge$ 4.2.0— y registra unidades ASCII puras compatibles con R (`terra`, `stars`), Python (`xarray`, `cf_xarray`), CDO, NCO y plataformas SIG.
-
----
+$$\text{NetCDF Remoto (PIK Potsdam)} \longrightarrow \text{basdcmip6pe (Descarga + Recorte + CF-1.7)} \longrightarrow \text{NetCDF local}$$
 
 # Instalación y Carga
 
@@ -81,14 +81,13 @@ El paquete puede instalarse desde GitHub o cargarse localmente desde la raíz de
 
 if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
   library(basdcmip6pe)
-} else if (requireNamespace("devtools", quietly = TRUE) && file.exists("../DESCRIPTION")) {
+} else if (requireNamespace("devtools",quietly = TRUE)&& file.exists("../DESCRIPTION")) {
   devtools::load_all("..", quiet = TRUE)
 } else {
   stop("Instale el paquete 'basdcmip6pe' antes de compilar este documento.")
 }
 ```
 
----
 
 # Flujo de Trabajo y Funcionalidades
 
@@ -143,10 +142,10 @@ summary(plan_mult)
 
 ## Descarga por Lotes y Gestión de Caché (`basd_download`)
 
-`basd_download()` ejecuta un objeto `basd_plan`. Antes de iniciar cada transferencia compara el tamaño del archivo local con el encabezado remoto `Content-Length` vía HTTP `HEAD` para omitir descargas completas previas. El argumento `keep_raw` define el manejo de los archivos regionales originales:
+`basd_download()` ejecuta un objeto `basd_plan`. Antes de iniciar cada transferencia compara el tamaño del archivo local con el encabezado remoto `Content-Length` vía HTTP `HEAD` para omitir descargas completas previas. El argumento `keep_raw` define el manejo de los archivos locales originales:
 
-- `keep_raw = TRUE` *(valor por defecto)*: conserva tanto el archivo regional descargado como el subconjunto recortado (`cropped_...nc`).
-- `keep_raw = FALSE`: elimina el archivo regional una vez generado el subconjunto espacial, reduciendo el espacio ocupado en disco.
+- `keep_raw = TRUE` *(valor por defecto)*: conserva tanto el archivo local descargado como el subconjunto recortado (`cropped_...nc`).
+- `keep_raw = FALSE`: elimina el archivo local una vez generado el subconjunto espacial, reduciendo el espacio ocupado en disco.
 
 ```{r}
 #| label: descarga-ejecucion
@@ -221,7 +220,6 @@ print(plan_shp)
 res_shp <- basd_download(plan_shp, keep_raw = FALSE)
 ```
 
----
 
 # Procesamiento Local con `basd_crop()` y Verificación CF-1.7
 
@@ -275,11 +273,27 @@ plot(cuenca, col = "#e8f1f5", border = "#1f4e78", lwd = 1.4,
 points(-80.63, -5.19, pch = 19, col = "#c0392b", cex = 1.1)
 ```
 
----
+
+Resolución temporal: diaria (1850-2100)
+
+Resolución espacial: Perú / Ecuador - 0.1° (10km) 
+
+Variable: Precipitation (pr), temperatura mínima (tasmin), temperatura media (tas), temperatura máxima(tasmax)
+
+Modelo: CanESM5, Escenario: SSP3-7.0, Variable: Precipitación
+
+NetCDF General 
+
+/
+
+
+NetCDF en ámbito específico 
+(Cuenca del río Piura)
+
+
 
 # Referencias
 
-- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
 - Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., Blower, J., Caron, J., Signell, R., Bentley, P., Rappa, G., Höck, H., Pamment, A., Juckes, M., & Raspaud, M. (2017). *NetCDF Climate and Forecast (CF) metadata conventions* (Version 1.7). CF Community. https://cfconventions.org/
 - Fernández-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lobanova, A., Vega-Jácome, F., Lavado-Casimiro, W., Santini, W., Aybar-Camacho, C. L., & Bronstert, A. (2022). A novel high-resolution gridded precipitation dataset for Peruvian and Ecuadorian watersheds: Development and hydrological evaluation. *Journal of Hydrometeorology*, *23*(3), 309–336. https://doi.org/10.1175/JHM-D-20-0285.1
 - Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* [Data set]. GFZ Data Services. https://doi.org/10.5880/pik.2023.001

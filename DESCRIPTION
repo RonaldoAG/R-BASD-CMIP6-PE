@@ -12,6 +12,7 @@ Authors@R: c(
     person(
       given = "Harold",
       family = "Llauca Soto",
+      email = "hllauca@gmail.com",
       role = "aut"
     )
   )

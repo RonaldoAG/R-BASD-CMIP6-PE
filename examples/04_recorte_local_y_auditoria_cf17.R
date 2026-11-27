@@ -1,6 +1,7 @@
 # ------------------------------------------------------------------------------
 # Proyecto : BASD-CMIP6-PE (paquete R: basdcmip6pe)
-# Autores  : Ronaldo Anticona Guillen y Harold Llauca Soto
+# Autores  : Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)
+#            Harold Llauca Soto (hllauca@gmail.com)
 # Ejemplo 4: Recorte local con basd_crop() y verificación de metadatos CF-1.7
 # ------------------------------------------------------------------------------
 

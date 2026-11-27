@@ -84,8 +84,8 @@ El repositorio incluye guías técnicas y secuencias prácticas de análisis:
 
 ## Autores
 
-- **Ronaldo Anticona Guillen**
-- **Harold Llauca Soto**
+- **Ronaldo Anticona Guillen** (<ronaldoag1007@gmail.com>)
+- **Harold Llauca Soto** (<hllauca@gmail.com>)
 
 ## Citación y licencia
 

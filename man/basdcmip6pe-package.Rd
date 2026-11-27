@@ -21,7 +21,7 @@ Useful links:
 
 Authors:
 \itemize{
-  \item Harold Llauca Soto
+  \item Harold Llauca Soto \email{hllauca@gmail.com}
 }
 
 }

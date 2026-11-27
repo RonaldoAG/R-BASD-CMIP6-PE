@@ -4,8 +4,8 @@ bibentry(
   bibtype     = "Manual",
   title       = "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador",
   author      = c(
-    person("Ronaldo", "Anticona Guillen"),
-    person("Harold", "Llauca Soto")
+    person("Ronaldo", "Anticona Guillen", email = "ronaldoag1007@gmail.com"),
+    person("Harold", "Llauca Soto", email = "hllauca@gmail.com")
   ),
   year        = "2026",
   note        = "(Version 0.2.0) [Computer software]",

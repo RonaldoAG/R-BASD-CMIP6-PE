@@ -13,6 +13,7 @@ authors:
     email: "ronaldoag1007@gmail.com"
   - family-names: "Llauca Soto"
     given-names: "Harold"
+    email: "hllauca@gmail.com"
 preferred-citation:
   type: software
   title: "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador"
@@ -22,8 +23,10 @@ preferred-citation:
   authors:
     - family-names: "Anticona Guillen"
       given-names: "Ronaldo"
+      email: "ronaldoag1007@gmail.com"
     - family-names: "Llauca Soto"
       given-names: "Harold"
+      email: "hllauca@gmail.com"
 keywords:
   - R
   - CMIP6
