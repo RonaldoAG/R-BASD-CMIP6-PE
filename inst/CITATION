@@ -1,4 +1,4 @@
-citHeader("To cite BASD-CMIP6-PE (basdcmip6pe) in publications (APA 7th ed.), please cite both the R package and the BASD-CMIP6-PE climate dataset:")
+citHeader("To cite basdcmip6pe in publications (APA 7th ed.), please cite the R package as well as the BASD-CMIP6-PE dataset and its companion article:")
 
 bibentry(
   bibtype     = "Manual",
@@ -20,27 +20,54 @@ bibentry(
 
 bibentry(
   bibtype     = "Misc",
-  title       = "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
+  title       = "BASD-CMIP6-PE: bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
   author      = c(
     person("Carlos Antonio", "Fernandez-Palomino"),
     person("Fred F.", "Hattermann"),
     person("Valentina", "Krysanova"),
-    person("Stefan", "Lange"),
-    person("Roelof", "Rietbroek"),
-    person("Waldo", "Lavado-Casimiro"),
-    person("Adrian", "Huerta"),
-    person("Pedro", "Rau")
+    person("Fiorella", "Vega-Jácome"),
+    person("Christoph", "Menz"),
+    person("Stephanie", "Gleixner"),
+    person("Axel", "Bronstert")
   ),
   year        = "2023",
-  note        = "(Version 1.0) [Data set]",
+  note        = "[Data set]",
   publisher   = "GFZ Data Services",
-  doi         = "10.5880/PIK.2023.001",
-  url         = "https://doi.org/10.5880/PIK.2023.001",
+  doi         = "10.5880/pik.2023.001",
+  url         = "https://doi.org/10.5880/pik.2023.001",
   textVersion = paste(
-    "Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S.,",
-    "Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023).",
+    "Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F.,",
+    "Menz, C., Gleixner, S., & Bronstert, A. (2023).",
     "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
-    "(Version 1.0) [Data set]. GFZ Data Services.",
-    "https://doi.org/10.5880/PIK.2023.001"
+    "[Data set]. GFZ Data Services.",
+    "https://doi.org/10.5880/pik.2023.001"
+  )
+)
+
+bibentry(
+  bibtype     = "Article",
+  title       = "High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE",
+  author      = c(
+    person("Carlos Antonio", "Fernandez-Palomino"),
+    person("Fred F.", "Hattermann"),
+    person("Valentina", "Krysanova"),
+    person("Fiorella", "Vega-Jácome"),
+    person("Christoph", "Menz"),
+    person("Stephanie", "Gleixner"),
+    person("Axel", "Bronstert")
+  ),
+  journal     = "Scientific Data",
+  year        = "2024",
+  volume      = "11",
+  number      = "1",
+  pages       = "34",
+  doi         = "10.1038/s41597-023-02863-z",
+  url         = "https://doi.org/10.1038/s41597-023-02863-z",
+  textVersion = paste(
+    "Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F.,",
+    "Menz, C., Gleixner, S., & Bronstert, A. (2024).",
+    "High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE.",
+    "Scientific Data, 11(1), Article 34.",
+    "https://doi.org/10.1038/s41597-023-02863-z"
   )
 )

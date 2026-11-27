@@ -1,19 +1,19 @@
-# BASD-CMIP6-PE
+# R-BASD-CMIP6-PE (`basdcmip6pe`)
 
-**Acceso programático, recorte espacial y estandarización CF-1.7 en R de proyecciones climáticas diarias CMIP6 corregidas por sesgo para el Perú y Ecuador (`basdcmip6pe`).**
+**Librería en R para el acceso programático, descarga, recorte espacial y estandarización CF-1.7 del producto climático diario BASD-CMIP6-PE para el Perú y Ecuador.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![R >= 4.2.0](https://img.shields.io/badge/R-%3E%3D%204.2.0-276DC3.svg)](https://www.r-project.org/)
 [![Standard: CF-1.7](https://img.shields.io/badge/NetCDF-CF--1.7-2E8B57.svg)](https://cfconventions.org/)
-[![Dataset DOI](https://img.shields.io/badge/Dataset%20DOI-10.5880%2FPIK.2023.001-0072B2.svg)](https://doi.org/10.5880/PIK.2023.001)
+[![Dataset DOI](https://img.shields.io/badge/Dataset%20DOI-10.5880%2Fpik.2023.001-0072B2.svg)](https://doi.org/10.5880/pik.2023.001)
 
 ---
 
 ## Descripción
 
-**BASD-CMIP6-PE** (implementado mediante el paquete R `basdcmip6pe`) facilita la consulta, descarga y procesamiento geoespacial del producto hidroclimático diario corregido por sesgo y reducido estadísticamente de escala generado por el *Potsdam Institute for Climate Impact Research* ([DOI: 10.5880/PIK.2023.001](https://doi.org/10.5880/PIK.2023.001)). El dominio cubre el territorio continental e hidrográfico del Perú y Ecuador (`19°S–2°N`, `82°W–67°W`) a una resolución espacial de `0.1°` (~10 km) en `EPSG:4326`, abarcando series diarias de precipitación (`pr`) y temperaturas del aire cerca de la superficie (`tas`, `tasmax`, `tasmin`) para el período histórico (`1850–2014`) y los escenarios `ssp126`, `ssp370` y `ssp585` (`2015–2100`).
+**`basdcmip6pe`** es un paquete cliente en R orientado exclusivamente a la consulta, planificación, descarga y extracción espacial del conjunto de datos hidroclimáticos **BASD-CMIP6-PE** (*Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador*), desarrollado por Fernandez-Palomino et al. (2023, 2024) en el *Potsdam Institute for Climate Impact Research* (PIK) y distribuido a través de *GFZ Data Services* ([DOI: 10.5880/pik.2023.001](https://doi.org/10.5880/pik.2023.001)). El paquete no genera las proyecciones ni ejecuta algoritmos de ajuste de sesgo o reducción de escala, sino que automatiza la obtención y el recorte de dicho producto sobre el dominio de Perú y Ecuador (`19°S–2°N`, `82°W–67°W`, resolución de `0.1°` en `EPSG:4326`), abarcando series diarias de precipitación (`pr`) y temperaturas del aire (`tas`, `tasmax`, `tasmin`) de 10 modelos CMIP6 para el período histórico (`1850–2014`) y los escenarios `ssp126`, `ssp370` y `ssp585` (`2015–2100`).
 
-El paquete resuelve las limitaciones operativas asociadas al manejo directo del repositorio remoto —fragmentación en bloques decenales, ausencia de servicios OPeNDAP y presencia de metadatos con codificación dependiente de plataforma— mediante un flujo S3 desacoplado. Gestiona descargas verificadas por caché HTTP `HEAD`, ejecuta recortes espaciales por coordenadas de estaciones o cuencas hidrográficas y exporta archivos NetCDF conformes con **CF-1.7** y unidades ASCII **UDUNITS-2** (`mm`, `degC`), directamente interoperables con R (`terra`, `stars`), Python (`xarray`), CDO, NCO y sistemas SIG.
+La librería abstrae la organización en bloques decenales del servidor remoto, la ausencia de servicios OPeNDAP y la presencia de metadatos con codificación dependiente de plataforma mediante un flujo S3 desacoplado. Gestiona transferencias verificadas por caché HTTP `HEAD`, recorta los archivos por coordenadas de estaciones o cuencas hidrográficas y exporta subconjuntos NetCDF conformes con **CF-1.7** y unidades ASCII **UDUNITS-2** (`mm`, `degC`), directamente utilizables en R (`terra`, `stars`), Python (`xarray`), CDO, NCO y sistemas SIG.
 
 ## Funcionalidades principales
 
@@ -89,9 +89,10 @@ El repositorio incluye guías técnicas y secuencias prácticas de análisis:
 
 ## Citación y licencia
 
-Para citar este software en trabajos académicos o técnicos (formato APA 7.ª edición), ejecute `citation("basdcmip6pe")` en R e incluya la referencia del conjunto de datos original:
+Para citar este software en trabajos académicos o técnicos (formato APA 7.ª edición), ejecute `citation("basdcmip6pe")` en R e incluya las referencias del conjunto de datos y su artículo descriptivo:
 
 - Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* (Version 1.0) [Data set]. GFZ Data Services. https://doi.org/10.5880/PIK.2023.001
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* [Data set]. GFZ Data Services. https://doi.org/10.5880/pik.2023.001
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. *Scientific Data*, *11*(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z
 
-Este proyecto se distribuye bajo la **Licencia MIT**. Consulte [LICENSE.md](LICENSE.md) para el texto legal completo.
+La librería `basdcmip6pe` se distribuye bajo la **Licencia MIT** ([LICENSE.md](LICENSE.md)).

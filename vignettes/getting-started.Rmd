@@ -1,9 +1,9 @@
 ---
-title: "BASD-CMIP6-PE: Getting Started with basdcmip6pe"
+title: "Getting Started with basdcmip6pe"
 author: "Ronaldo Anticona Guillen and Harold Llauca Soto"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{BASD-CMIP6-PE: Getting Started with basdcmip6pe}
+  %\VignetteIndexEntry{Getting Started with basdcmip6pe}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -15,12 +15,12 @@ knitr::opts_chunk$set(
 )
 ```
 
-## Scope and Architecture
+## Scope and Role of `basdcmip6pe`
 
-**BASD-CMIP6-PE** (`basdcmip6pe`) provides an S3 workflow in R for accessing, subsetting, and standardizing daily bias-adjusted and statistically downscaled CMIP6 climate projections over Peru and Ecuador ([doi:10.5880/PIK.2023.001](https://doi.org/10.5880/PIK.2023.001)).
+The **`basdcmip6pe`** package is an R client library designed exclusively for **discovering, planning, downloading, and spatially subsetting** the **BASD-CMIP6-PE** climate dataset ([doi:10.5880/pik.2023.001](https://doi.org/10.5880/pik.2023.001); Fernandez-Palomino et al., 2023, 2024). It does not generate climate projections or perform statistical bias adjustment and downscaling; rather, it automates programmatic retrieval and CF-1.7 NetCDF standardization of the dataset produced at the *Potsdam Institute for Climate Impact Research* (PIK).
 
-- **Domain**: `19°S` to `2°N`, `82°W` to `67°W` at `0.1°` spatial resolution in `EPSG:4326` (WGS84).
-- **Experiments**: `historical` (`1850–2014`), `ssp126`, `ssp370`, and `ssp585` (`2015–2100`).
+**BASD-CMIP6-PE** provides daily gridded (`0.1°`, ~10 km) projections over Peru and Ecuador (`19°S` to `2°N`, `82°W` to `67°W`, `EPSG:4326`) derived from 10 CMIP6 GCMs (`CanESM5`, `IPSL-CM6A-LR`, `UKESM1-0-LL`, `CNRM-CM6-1`, `CNRM-ESM2-1`, `MIROC6`, `GFDL-ESM4`, `MRI-ESM2-0`, `MPI-ESM1-2-HR`, and `EC-Earth3`) across `historical` (`1850–2014`) and `ssp126`, `ssp370`, and `ssp585` (`2015–2100`) experiments. PIK generated the dataset using the trend-preserving `ISIMIP3BASD` v2.5.1 framework (Lange, 2019, 2021) calibrated against regional observational grids (`RAIN4PE` for daily precipitation and `PISCO-temperature` for air temperatures).
+
 - **Variables and UDUNITS-2 Units**:
   - `pr`: daily precipitation (`mm`, `lwe_thickness_of_precipitation_amount`).
   - `tas`, `tasmax`, `tasmin`: daily mean, maximum, and minimum near-surface air temperature (`degC`, `air_temperature`).
@@ -139,5 +139,6 @@ ncdf4::nc_close(nc)
 ## References
 
 - Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* (Version 1.0) [Data set]. GFZ Data Services. https://doi.org/10.5880/PIK.2023.001
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., Bronstert, A., Lavado-Casimiro, W., & Santini, W. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. *Scientific Data*, *11*(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* [Data set]. GFZ Data Services. https://doi.org/10.5880/pik.2023.001
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. *Scientific Data*, *11*(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z
+- Lange, S. (2019). Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0). *Geoscientific Model Development*, *12*(7), 3055–3070. https://doi.org/10.5194/gmd-12-3055-2019

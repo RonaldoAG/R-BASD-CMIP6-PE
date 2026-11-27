@@ -4,9 +4,9 @@
 \name{basdcmip6pe-package}
 \alias{basdcmip6pe}
 \alias{basdcmip6pe-package}
-\title{basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador}
+\title{basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador}
 \description{
-Programmatic access, temporal planning, cached batch downloading, and spatial subsetting of daily bias-adjusted and statistically downscaled CMIP6 climate projections for Peru and Ecuador (BASD-CMIP6-PE; \doi{10.5880/PIK.2023.001}). Implements an S3 workflow ('basd_catalog', 'basd_plan', 'basd_download', and 'basd_crop') to resolve multi-decadal server files, extract hydroclimatic series by point coordinates or watershed boundaries ('sf' and 'terra'), verify file integrity via HTTP HEAD requests, and export 'CF-1.7' compliant 'NetCDF' datasets.
+Client tools for programmatic discovery, temporal planning, cached batch downloading, and spatial subsetting of the BASD-CMIP6-PE daily climate projection dataset for Peru and Ecuador (\doi{10.5880/pik.2023.001}; \doi{10.1038/s41597-023-02863-z}). Implements an S3 workflow ('basd_catalog', 'basd_plan', 'basd_download', and 'basd_crop') to retrieve pre-generated multi-decadal server files from the Potsdam Institute for Climate Impact Research, extract hydroclimatic series by point coordinates or watershed boundaries ('sf' and 'terra'), verify file integrity via HTTP HEAD requests, and export 'CF-1.7' compliant 'NetCDF' subsets.
 }
 \seealso{
 Useful links:

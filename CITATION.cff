@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this software in your research, please cite both the R package and the underlying BASD-CMIP6-PE dataset."
+message: "If you use this software in your research, please cite both the R package and the underlying BASD-CMIP6-PE climate dataset."
 type: software
-title: "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador"
+title: "basdcmip6pe: Bias-adjusted CMIP6 daily climate data downloader for Peru and Ecuador"
 version: 0.2.0
 date-released: "2026-11-27"
 license: MIT
@@ -33,12 +33,11 @@ keywords:
   - Ecuador
   - NetCDF
   - CF-conventions
-  - downscaling
+  - data-access
 references:
   - type: dataset
-    title: "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador"
-    version: "1.0"
-    doi: "10.5880/PIK.2023.001"
+    title: "BASD-CMIP6-PE: bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador"
+    doi: "10.5880/pik.2023.001"
     year: 2023
     institution:
       name: "GFZ Data Services"
@@ -49,13 +48,33 @@ references:
         given-names: "Fred F."
       - family-names: "Krysanova"
         given-names: "Valentina"
-      - family-names: "Lange"
-        given-names: "Stefan"
-      - family-names: "Rietbroek"
-        given-names: "Roelof"
-      - family-names: "Lavado-Casimiro"
-        given-names: "Waldo"
-      - family-names: "Huerta"
-        given-names: "Adrian"
-      - family-names: "Rau"
-        given-names: "Pedro"
+      - family-names: "Vega-Jácome"
+        given-names: "Fiorella"
+      - family-names: "Menz"
+        given-names: "Christoph"
+      - family-names: "Gleixner"
+        given-names: "Stephanie"
+      - family-names: "Bronstert"
+        given-names: "Axel"
+  - type: article
+    title: "High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE"
+    doi: "10.1038/s41597-023-02863-z"
+    journal: "Scientific Data"
+    volume: 11
+    issue: 1
+    year: 2024
+    authors:
+      - family-names: "Fernandez-Palomino"
+        given-names: "Carlos Antonio"
+      - family-names: "Hattermann"
+        given-names: "Fred F."
+      - family-names: "Krysanova"
+        given-names: "Valentina"
+      - family-names: "Vega-Jácome"
+        given-names: "Fiorella"
+      - family-names: "Menz"
+        given-names: "Christoph"
+      - family-names: "Gleixner"
+        given-names: "Stephanie"
+      - family-names: "Bronstert"
+        given-names: "Axel"
