@@ -1,0 +1,35 @@
+# R session & workspace files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+
+# Package build & check artifacts
+*.tar.gz
+*.Rcheck/
+inst/doc/
+vignettes/*.html
+vignettes/*.pdf
+vignettes/*_cache/
+vignettes/*_files/
+
+# Quarto & RMarkdown intermediate outputs
+docs/*_files/
+docs/*_cache/
+.quarto/
+
+# OS metadata
+.DS_Store
+.ds_store
+Thumbs.db
+
+# Local download & test output directories
+downloads/
+downloads_*/
+descargas_BASD/
+mis_descargas/
+datos_climaticos/
+datos_cuenca/
+demo_descargas/
+temp_test_*.nc

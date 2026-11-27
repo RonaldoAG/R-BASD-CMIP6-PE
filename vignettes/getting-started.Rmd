@@ -1,0 +1,172 @@
+---
+title: "Getting Started with basdcmip6pe"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting Started with basdcmip6pe}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+## Overview
+
+The **`basdcmip6pe`** package provides an object-oriented S3 pipeline for discovering, planning, batch downloading, and spatially subsetting daily bias-adjusted and statistically downscaled CMIP6 climate projections for Peru and Ecuador (**BASD-CMIP6-PE**; [doi:10.5880/PIK.2023.001](https://doi.org/10.5880/PIK.2023.001)).
+
+### Product Specifications
+
+- **Geographic Domain**: Peru and Ecuador (`19°S` to `2°N`, `82°W` to `67°W`).
+- **Spatial Resolution**: `0.1°` (~10 km grid spacing).
+- **Temporal Resolution**: Daily (`historical` 1850–2014; `ssp126`, `ssp370`, `ssp585` 2015–2100).
+- **Coordinate Reference System**: Strictly **`EPSG:4326` (WGS84)**.
+- **Supported Variables & Standardized Units (UDUNITS-2)**:
+  - `pr`: Daily precipitation amount (`mm`, `lwe_thickness_of_precipitation_amount`).
+  - `tas`: Daily mean near-surface air temperature (`degC`, `air_temperature`).
+  - `tasmax`: Daily maximum near-surface air temperature (`degC`, `air_temperature`).
+  - `tasmin`: Daily minimum near-surface air temperature (`degC`, `air_temperature`).
+
+### Why Download-First + Local CF-1.7 Standardization?
+
+The PIK Potsdam repository serves traditional compressed NetCDF4 files over Apache HTTP (`Accept-Ranges: bytes`) without OPeNDAP, Zarr, or Cloud-Optimized GeoTIFF (COG) endpoints. Reconstructing a multi-year daily time series for a single coordinate via GDAL `/vsicurl/` requires thousands of partial HTTP range requests, resulting in high latency and frequent driver failures on Windows.
+
+`basdcmip6pe` addresses this through a decoupled S3 architecture:
+
+1. **Discovery (`basd_catalog`)**: Scrapes remote directory indices without transferring NetCDF files.
+2. **Planning (`basd_plan`)**: Resolves temporal chunk overlaps (`year`, `period`, `periods`), validates spatial targets, and estimates transfer volume and duration.
+3. **Execution & CF-1.7 Normalization (`basd_download` / `basd_crop`)**: Verifies local cache via HTTP `HEAD`, crops/masks locally with `terra`, strips non-portable provider metadata (such as Latin-1 degree symbols that break UTF-8 sessions in R >= 4.2), and writes strictly compliant **CF-1.7** NetCDF files.
+
+---
+
+## 1. Remote Catalog Discovery (`basd_catalog`)
+
+Inspect available GCM models, emission scenarios, variables, and multi-year NetCDF chunks on the remote server before downloading:
+
+```{r eval = FALSE}
+library(basdcmip6pe)
+
+cat_info <- basd_catalog(
+  models    = "GFDL-ESM4",
+  scenarios = "ssp126",
+  variables = "pr",
+  period    = c(2020, 2030)
+)
+
+print(cat_info)
+summary(cat_info)
+
+# Coerce catalog metadata to a standard data.frame
+df_cat <- as.data.frame(cat_info)
+head(df_cat)
+```
+
+---
+
+## 2. Generating a Download Execution Plan (`basd_plan`)
+
+Build a `basd_plan` object combining multiple models, scenarios, variables, and disjoint reference/projection periods:
+
+```{r eval = FALSE}
+plan <- basd_plan(
+  models    = c("GFDL-ESM4", "MPI-ESM1-2-HR"),
+  scenarios = c("historical", "ssp370"),
+  variables = c("pr", "tas", "tasmax", "tasmin"),
+  periods   = list(
+    c(1981, 2010),  # Historical baseline
+    c(2021, 2050)   # Future projection window
+  ),
+  location  = file.path(tempdir(), "climate_data")
+)
+
+print(plan)
+summary(plan)
+```
+
+---
+
+## 3. Spatial Subsetting & Download Execution (`basd_download`)
+
+`basd_plan()` automatically activates spatial cropping whenever `lon`/`lat`, `point`, or `vector_file` is supplied, and `basd_download()` executes the plan:
+
+```{r eval = FALSE}
+# A. Single coordinate extraction (e.g. Piura: lon = -80.63, lat = -5.19)
+plan_point <- basd_plan(
+  models    = "GFDL-ESM4",
+  scenarios = "ssp370",
+  variables = c("pr", "tas"),
+  lon       = -80.63,
+  lat       = -5.19,
+  period    = c(2020, 2025),
+  location  = file.path(tempdir(), "downloads_point")
+)
+res_point <- basd_download(plan_point, keep_raw = TRUE)
+
+# B. Multi-station extraction with optional NA cell masking
+stations <- data.frame(
+  station = c("Piura", "Lima", "Cusco"),
+  lon     = c(-80.63, -77.04, -71.96),
+  lat     = c(-5.19,  -12.04, -13.53)
+)
+plan_multi <- basd_plan(
+  models      = "GFDL-ESM4",
+  scenarios   = "ssp370",
+  variables   = "pr",
+  point       = stations,
+  period      = c(2020, 2025),
+  mask_points = TRUE,
+  location    = file.path(tempdir(), "downloads_multi")
+)
+res_multi <- basd_download(plan_multi)
+
+# C. Hydrographic basin crop using the bundled Piura shapefile
+piura_shp <- system.file("extdata", "shp", "piuravf_wgs.shp", package = "basdcmip6pe")
+plan_basin <- basd_plan(
+  models      = "GFDL-ESM4",
+  scenarios   = "ssp370",
+  variables   = "pr",
+  period      = c(2020, 2025),
+  vector_file = piura_shp,
+  location    = file.path(tempdir(), "downloads_basin")
+)
+res_basin <- basd_download(plan_basin, keep_raw = FALSE)
+```
+
+---
+
+## 4. Offline Reproducible Example: `basd_crop()` & CF-1.7 Inspection
+
+The package includes a real CF-1.7 standardized sample NetCDF (`sample_piura_pr.nc`) and the Piura watershed boundary (`piuravf_wgs.shp`) under `inst/extdata/` so you can verify spatial processing and NetCDF metadata immediately offline:
+
+```{r}
+library(basdcmip6pe)
+
+sample_nc <- system.file("extdata", "sample_piura_pr.nc", package = "basdcmip6pe")
+piura_shp <- system.file("extdata", "shp", "piuravf_wgs.shp", package = "basdcmip6pe")
+
+# Inspect bundled vector and raster metadata
+v_piura <- terra::vect(piura_shp)
+r_sample <- terra::rast(sample_nc)
+print(r_sample)
+
+# Run standalone spatial crop & CF-1.7 normalization into a temporary file
+out_nc <- file.path(tempdir(), "piura_point_cf17.nc")
+cropped_path <- basd_crop(
+  ncdf_file   = sample_nc,
+  lon         = -80.63,
+  lat         = -5.19,
+  output_file = out_nc,
+  overwrite   = TRUE
+)
+
+# Verify CF-1.7 attributes written to the output NetCDF
+nc <- ncdf4::nc_open(cropped_path)
+cat("Conventions   :", ncdf4::ncatt_get(nc, 0, "Conventions")$value, "\n")
+cat("Units         :", ncdf4::ncatt_get(nc, "pr", "units")$value, "\n")
+cat("Standard Name :", ncdf4::ncatt_get(nc, "pr", "standard_name")$value, "\n")
+cat("Cell Methods  :", ncdf4::ncatt_get(nc, "pr", "cell_methods")$value, "\n")
+ncdf4::nc_close(nc)
+```

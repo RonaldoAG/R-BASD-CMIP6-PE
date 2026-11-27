@@ -1,0 +1,282 @@
+---
+title: "`basdcmip6pe`: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru & Ecuador"
+subtitle: "Documentación Técnica de Arquitectura, Estandarización CF-1.7 y Guía Práctica de Uso (Versión 0.2.0)"
+author: "Ronaldo Anticona Guillen"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: flatly
+    code-copy: true
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+    geometry:
+      - top=25mm
+      - bottom=25mm
+      - left=25mm
+      - right=25mm
+execute:
+  eval: false
+  echo: true
+  warning: false
+  message: false
+---
+
+# Acerca del Paquete
+
+El paquete **`basdcmip6pe`** (v0.2.0) es una librería orientada a objetos (S3) en R diseñada para automatizar el descubrimiento, la planificación temporal, la descarga masiva y el recorte espacial (vectorial o por coordenadas puntuales) del producto climático **BASD-CMIP6-PE** (Potsdam Institute for Climate Impact Research; DOI: [10.5880/PIK.2023.001](https://doi.org/10.5880/PIK.2023.001)).
+
+## Especificación del Dominio y Variables
+
+- **Ámbito Geográfico**: Perú y Ecuador (`19°S` a `2°N` y `82°W` a `67°W`).
+- **Resolución Espacial**: `0.1°` (~10 km por celda en la franja ecuatorial).
+- **Resolución Temporal**: Diaria (`daily`).
+- **Sistema de Referencia Espacial**: Exclusivamente **`EPSG:4326` (WGS84)** (con reproyección automática de insumos vectoriales en otros sistemas como UTM).
+- **Variables Soportadas**:
+  - Precipitación (`pr`): milímetros (`mm`, `standard_name: lwe_thickness_of_precipitation_amount`, `cell_methods: time: sum`).
+  - Temperatura media (`tas`), máxima (`tasmax`), mínima (`tasmin`): grados Celsius (`degC`, `standard_name: air_temperature`, reconocidas por UDUNITS-2).
+
+## Justificación Arquitectónica: Descarga con Caché Local vs. Extracción Remota Parcial
+
+Durante el diseño del paquete se evaluó la viabilidad de realizar extracciones puntuales directamente desde el servidor de **PIK Potsdam** sin descargar previamente los archivos NetCDF, inspeccionando las cabeceras HTTP del servidor y probando el acceso virtual GDAL (`/vsicurl/`) mediante `terra`.
+
+1. Aunque el servidor **Apache** soporta solicitudes parciales mediante **HTTP Range Requests** (`Accept-Ranges: bytes`), el repositorio distribuye únicamente archivos **NetCDF4 comprimidos tradicionales** y no dispone de servicios **OPeNDAP**, **Zarr** ni **Cloud-Optimized GeoTIFF (COG)**.
+2. La disposición interna por bloques (*chunks*) de los archivos NetCDF obliga a ejecutar miles de peticiones HTTP parciales para reconstruir la serie diaria de una sola coordenada, generando alta latencia e inestabilidad del controlador GDAL en entornos Windows.
+
+En consecuencia, la estrategia implementada en `basdcmip6pe` —**descarga verificada mediante caché HTTP HEAD seguida de recorte, enmascaramiento y normalización local**— constituye la arquitectura más robusta, reproducible y eficiente tanto para series puntuales como para cuencas hidrográficas.
+
+## Estandarización Científica de Salida (CF-1.7)
+
+`basdcmip6pe` actúa como una **capa de estandarización científica de datos**. Los archivos NetCDF exportados no heredan metadatos dependientes de codificación de plataforma del proveedor original (por ejemplo, símbolos de grado en codificación Latin-1 `\xb0` que provocan el error `invalid multibyte string` en R >= 4.2.0), sino que se transforman explícitamente hacia el estándar **CF-1.7**:
+
+$$\text{BASD-CMIP6-PE (Original)} \longrightarrow \mathbf{basdcmip6pe\text{ (v0.2.0)}} \longrightarrow \text{NetCDF CF-1.7 Estandarizado}$$
+
+Garantías de interoperabilidad multiplataforma:
+
+- **R**: `terra`, `stars`, `raster`, `ncdf4`
+- **Python**: `xarray`, `netCDF4`, `cf_xarray`
+- **Herramientas CLI / SIG**: `CDO`, `NCO`, `GDAL`, `QGIS`, `ArcGIS`, `Panoply`
+
+---
+
+# Instalación y Carga de la Librería
+
+Desde una instalación limpia de R, el paquete puede instalarse desde GitHub o cargarse desde una copia local del repositorio consolidado (sin depender de rutas absolutas de una computadora específica):
+
+```{r}
+#| label: instalacion
+#| eval: true
+# Opción A: Instalación oficial desde GitHub (reemplazar USUARIO por la cuenta oficial)
+# if (!requireNamespace("devtools", quietly = TRUE)) install.packages("devtools")
+# devtools::install_github("USUARIO/BASD-CMIP6-PE-GITHUB")
+
+# Carga del paquete instalado (con respaldo automático si se renderiza desde docs/ del repositorio)
+if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
+  library(basdcmip6pe)
+} else if (requireNamespace("devtools", quietly = TRUE) && file.exists("../DESCRIPTION")) {
+  devtools::load_all("..", quiet = TRUE)
+} else {
+  stop("Instale 'basdcmip6pe' antes de renderizar este documento.")
+}
+```
+
+---
+
+# Guía Paso a Paso de Funcionalidades
+
+## Funcionalidad 1: Consulta del Catálogo Remoto (`basd_catalog`)
+
+Permite explorar dinámicamente los índices HTML del servidor de PIK Potsdam sin descargar ningún archivo a disco. Devuelve un objeto S3 `basd_catalog` con el inventario filtrado.
+
+```{r}
+#| label: catalogo
+# Consulta general de todo el catálogo disponible en PIK Potsdam
+cat_general <- basd_catalog()
+print(cat_general)
+
+# Consulta filtrada: modelo GFDL-ESM4, escenario ssp126, variable pr (2020-2030)
+cat_info <- basd_catalog(
+  models    = "GFDL-ESM4",
+  scenarios = "ssp126",
+  variables = "pr",
+  period    = c(2020, 2030)
+)
+
+print(cat_info)
+summary(cat_info)
+
+# Conversión a data.frame para inspección detallada de URLs y nombres de archivo
+df_cat <- as.data.frame(cat_info)
+head(df_cat)
+```
+
+## Funcionalidad 2: Planificación Temporal Desacoplada (`basd_plan`)
+
+Crea un objeto S3 `basd_plan` que resuelve matemáticamente el traslape de intervalos temporales (`year`, `period` o lista `periods`), calcula el volumen estimado en MB/GB y proyecta el tiempo de transferencia sin descargar bytes.
+
+```{r}
+#| label: plan
+out_dir <- file.path(tempdir(), "downloads_basd")
+
+plan_mult <- basd_plan(
+  models    = c("GFDL-ESM4", "MPI-ESM1-2-HR"),
+  scenarios = c("historical", "ssp370"),
+  variables = c("pr", "tas"),
+  periods   = list(
+    c(1981, 1990),  # Período histórico de referencia
+    c(2020, 2025)   # Ventana de proyección futura
+  ),
+  location  = out_dir
+)
+
+# Resumen ejecutivo con estimación de almacenamiento y tiempo
+print(plan_mult)
+
+# Matriz de desglose [Modelo x Escenario] y [Variable x Escenario]
+summary(plan_mult)
+```
+
+## Funcionalidad 3: Ejecución de Descarga con Caché (`basd_download`)
+
+Ejecuta el plan preconfigurado verificando el tamaño remoto mediante cabeceras HTTP `HEAD` (evitando descargas redundantes) y gestionando los archivos brutos mediante `keep_raw`:
+
+- **`keep_raw = TRUE`** *(por defecto)*: Conserva tanto el archivo regional original como el subconjunto recortado (`cropped_...nc`).
+- **`keep_raw = FALSE`**: Elimina automáticamente el archivo regional tras generar con éxito el archivo recortado, optimizando el espacio en disco.
+
+```{r}
+#| label: descarga-ejecucion
+res_mult <- basd_download(plan_mult, keep_raw = TRUE, overwrite = FALSE)
+print(res_mult)
+```
+
+## Funcionalidad 4: Extracción en Coordenada Puntual Única
+
+Extrae la celda exacta `1x1` (~10 km) correspondiente a las coordenadas especificadas en WGS84 (`EPSG:4326`), validando que pertenezcan al dominio oficial Perú–Ecuador.
+
+```{r}
+#| label: punto-unico
+plan_punto <- basd_plan(
+  models    = "GFDL-ESM4",
+  scenarios = c("historical", "ssp370"),
+  variables = c("pr", "tas"),
+  lon       = -80.63,
+  lat       = -5.19,
+  period    = c(2020, 2025),
+  location  = out_dir
+)
+
+print(plan_punto)
+
+res_point <- basd_download(plan_punto)
+print(res_point)
+```
+
+## Funcionalidad 5: Extracción en Múltiples Puntos (Tabla de Estaciones)
+
+Admite objetos `data.frame`, `matrix` o `list` de coordenadas en el argumento `point`. Calcula la envolvente espacial que engloba las estaciones y, opcionalmente, con `mask_points = TRUE`, enmascara con `NA` las celdas intermedias ajenas a las estaciones.
+
+```{r}
+#| label: multi-puntos
+estaciones <- data.frame(
+  estacion = c("Piura", "Lima", "Cusco"),
+  lon      = c(-80.63, -77.04, -71.96),
+  lat      = c(-5.19,  -12.04, -13.53)
+)
+
+plan_multi <- basd_plan(
+  models      = "GFDL-ESM4",
+  scenarios   = "ssp370",
+  variables   = c("pr", "tas"),
+  point       = estaciones,
+  period      = c(2020, 2025),
+  mask_points = TRUE,
+  location    = out_dir
+)
+
+print(plan_multi)
+
+res_multi <- basd_download(plan_multi)
+print(res_multi)
+```
+
+## Funcionalidad 6: Descarga y Recorte por Cuenca / Polígono Vectorial (`.shp` / `.gpkg` / `sf`)
+
+Acepta rutas a Shapefiles (`.shp`), GeoPackages (`.gpkg`), u objetos espaciales en memoria (`sf`, `SpatVector`). El paquete incluye el límite hidrográfico de la cuenca Piura en `inst/extdata/shp/piuravf_wgs.shp` para ejecución inmediata desde cualquier computadora:
+
+```{r}
+#| label: recorte-vectorial
+shp_piura <- system.file("extdata", "shp", "piuravf_wgs.shp", package = "basdcmip6pe")
+
+plan_shp <- basd_plan(
+  models      = "GFDL-ESM4",
+  scenarios   = "ssp370",
+  variables   = c("pr", "tas"),
+  period      = c(2020, 2025),
+  vector_file = shp_piura,
+  location    = out_dir
+)
+
+print(plan_shp)
+
+res_shp <- basd_download(plan_shp)
+print(res_shp)
+```
+
+## Funcionalidad 7: Recorte Espacial Independiente (`basd_crop`) y Verificación Reproducible Offline
+
+Cuando ya se dispone de archivos NetCDF en disco, `basd_crop()` permite recortarlos y estandarizarlos a **CF-1.7** sin consultar el servidor remoto. El siguiente bloque es **100% ejecutable sin conexión a internet** utilizando el archivo de muestra incluido en el paquete (`sample_piura_pr.nc`):
+
+```{r}
+#| label: auditoria-cf-reproducible
+#| eval: true
+library(terra)
+library(ncdf4)
+
+sample_nc <- system.file("extdata", "sample_piura_pr.nc", package = "basdcmip6pe")
+shp_piura <- system.file("extdata", "shp", "piuravf_wgs.shp", package = "basdcmip6pe")
+
+# Ejecutar recorte espacial independiente hacia un directorio temporal limpio
+out_crop <- file.path(tempdir(), "cropped_piura_point.nc")
+nc_generado <- basd_crop(
+  ncdf_file   = sample_nc,
+  lon         = -80.63,
+  lat         = -5.19,
+  output_file = out_crop,
+  overwrite   = TRUE
+)
+
+# Inspección con terra
+datos <- rast(nc_generado)
+print(datos)
+
+# Auditoría formal de metadatos CF-1.7 con ncdf4
+nc <- nc_open(nc_generado)
+cat("--- ATRIBUTOS GLOBALES CF-1.7 ---\n")
+for (att in c("Conventions", "title", "institution", "project", "references", "source", "history")) {
+  cat(sprintf(" * %-12s: %s\n", att, ncatt_get(nc, 0, att)$value))
+}
+
+cat("\n--- ATRIBUTOS DE LA VARIABLE CLIMÁTICA ---\n")
+for (vname in names(nc$var)) {
+  cat(sprintf(" Variable [%s]:\n", vname))
+  cat(sprintf("   - units         : %s\n", ncatt_get(nc, vname, "units")$value))
+  cat(sprintf("   - standard_name : %s\n", ncatt_get(nc, vname, "standard_name")$value))
+  cat(sprintf("   - long_name     : %s\n", ncatt_get(nc, vname, "long_name")$value))
+  cat(sprintf("   - cell_methods  : %s\n", ncatt_get(nc, vname, "cell_methods")$value))
+}
+nc_close(nc)
+```
+
+---
+
+# Resumen de Garantías de Calidad
+
+- **Cumplimiento de Estándares Internacionales**: Conformidad estricta con **CF-1.7** y compatibilidad con **UDUNITS-2** (unidades puras ASCII: `degC`, `mm`).
+- **Compatibilidad Multiplataforma (R >= 4.2.0)**: Eliminación preventiva de etiquetas GDAL heredadas en codificaciones no UTF-8 antes de `terra::writeCDF()`.
+- **Reproducibilidad Autocontenida**: Cero rutas absolutas locales; datos vectoriales y NetCDF de prueba integrados mediante `system.file(..., package = "basdcmip6pe")`.
+- **Diseño Desacoplado S3**: Separación limpia entre descubrimiento (`basd_catalog`), planificación (`basd_plan`), transferencia (`basd_download`) y recorte local (`basd_crop`).

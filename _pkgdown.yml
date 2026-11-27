@@ -1,0 +1,37 @@
+# PENDIENTE: Reemplazar 'USUARIO' por tu cuenta oficial de GitHub
+url: https://USUARIO.github.io/BASD-CMIP6-PE-GITHUB/
+
+template:
+  bootstrap: 5
+  params:
+    bootswatch: flatly
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [github]
+
+reference:
+  - title: "Pipeline & Spatial Cropping API"
+    desc: "Primary functions for remote catalog discovery, temporal planning, batch downloading, and CF-1.7 spatial subsetting."
+    contents:
+      - basd_catalog
+      - basd_plan
+      - basd_download
+      - basd_crop
+  - title: "S3 Methods"
+    desc: "S3 methods for inspecting, summarizing, and coercing pipeline objects."
+    contents:
+      - print.basd_catalog
+      - summary.basd_catalog
+      - as.data.frame.basd_catalog
+      - print.basd_plan
+      - summary.basd_plan
+      - as.data.frame.basd_plan
+      - print.basd_download
+      - summary.basd_download
+
+articles:
+  - title: "User Guides"
+    contents:
+      - getting-started

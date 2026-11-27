@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the R package and the underlying BASD-CMIP6-PE dataset."
+type: software
+title: "basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador"
+version: 0.2.0
+date-released: "2026-11-27"
+license: MIT
+# PENDIENTE: Reemplazar 'USUARIO' por tu usuario oficial de GitHub al publicar
+repository-code: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
+url: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
+authors:
+  - family-names: "Anticona Guillen"
+    given-names: "Ronaldo"
+    email: "ronaldoag1007@gmail.com"
+keywords:
+  - R
+  - CMIP6
+  - climate-change
+  - Peru
+  - Ecuador
+  - NetCDF
+  - CF-conventions
+  - hydrology
+  - downscaling
+references:
+  - type: dataset
+    title: "BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador"
+    doi: "10.5880/PIK.2023.001"
+    year: 2023
+    authors:
+      - family-names: "Fernandez-Palomino"
+        given-names: "Carlos Antonio"
+      - family-names: "Hattermann"
+        given-names: "Fred F."
+      - family-names: "Krysanova"
+        given-names: "Valentina"
+      - family-names: "Lange"
+        given-names: "Stefan"
+      - family-names: "Rietbroek"
+        given-names: "Roelof"
+      - family-names: "Lavado-Casimiro"
+        given-names: "Waldo"
+      - family-names: "Huerta"
+        given-names: "Adrian"
+      - family-names: "Rau"
+        given-names: "Pedro"

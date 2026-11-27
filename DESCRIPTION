@@ -1,0 +1,43 @@
+Package: basdcmip6pe
+Type: Package
+Title: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador
+Version: 0.2.0
+Authors@R: person(
+    given = "Ronaldo",
+    family = "Anticona Guillen",
+    email = "ronaldoag1007@gmail.com",
+    role = c("aut", "cre")
+  )
+Description: Programmatic discovery, temporal planning, batch downloading,
+    and spatial subsetting of bias-adjusted and statistically downscaled daily
+    CMIP6 climate projections for Peru and Ecuador (BASD-CMIP6-PE;
+    <doi:10.5880/PIK.2023.001>). Provides an object-oriented S3 pipeline
+    ('basd_catalog', 'basd_plan', 'basd_download', and 'basd_crop') that
+    abstracts server-side file chunking, supports spatial boundaries in
+    Shapefile, GeoPackage, 'sf', and 'terra' vector or point coordinate formats,
+    manages HTTP HEAD caching to prevent redundant data transfers, and
+    standardizes exported 'NetCDF' files to 'CF-1.7' conventions.
+License: MIT + file LICENSE
+URL: https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB
+BugReports: https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB/issues
+Depends:
+    R (>= 4.2.0)
+Imports:
+    httr,
+    ncdf4,
+    rvest,
+    sf,
+    stats,
+    terra,
+    tictoc,
+    tools,
+    utils
+Suggests:
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder:
+    knitr
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+Config/testthat/edition: 3
