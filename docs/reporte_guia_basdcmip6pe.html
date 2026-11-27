@@ -6,8 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Ronaldo Anticona Guillen">
-<meta name="author" content="Harold Llauca Soto">
+<meta name="author" content="Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)">
+<meta name="author" content="Harold Llauca Soto (hllauca@gmail.com)">
 <meta name="dcterms.date" content="2026-11-27">
 
 <title>Descarga y Procesamiento Espacial del Producto Climático BASD-CMIP6-PE en R</title>
@@ -2317,13 +2317,13 @@ window.Quarto = {
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
   <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Table of contents</h2>
+    <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
   <li><a href="#introducción-y-alcance" id="toc-introducción-y-alcance" class="nav-link active" data-scroll-target="#introducción-y-alcance"><span class="header-section-number">1</span> Introducción y Alcance</a>
   <ul class="collapse">
-  <li><a href="#rol-de-la-librería-basdcmip6pe" id="toc-rol-de-la-librería-basdcmip6pe" class="nav-link" data-scroll-target="#rol-de-la-librería-basdcmip6pe"><span class="header-section-number">1.1</span> Rol de la Librería <code>basdcmip6pe</code></a></li>
-  <li><a href="#el-conjunto-de-datos-climáticos-basd-cmip6-pe" id="toc-el-conjunto-de-datos-climáticos-basd-cmip6-pe" class="nav-link" data-scroll-target="#el-conjunto-de-datos-climáticos-basd-cmip6-pe"><span class="header-section-number">1.2</span> El Conjunto de Datos Climáticos BASD-CMIP6-PE</a></li>
+  <li><a href="#rol-de-la-librería-basdcmip6pe-en-r" id="toc-rol-de-la-librería-basdcmip6pe-en-r" class="nav-link" data-scroll-target="#rol-de-la-librería-basdcmip6pe-en-r"><span class="header-section-number">1.1</span> Rol de la Librería <code>basdcmip6pe</code> en R</a></li>
+  <li><a href="#datos-climáticos-basd-cmip6-pe" id="toc-datos-climáticos-basd-cmip6-pe" class="nav-link" data-scroll-target="#datos-climáticos-basd-cmip6-pe"><span class="header-section-number">1.2</span> Datos Climáticos BASD-CMIP6-PE</a></li>
   <li><a href="#especificaciones-técnicas-del-dominio" id="toc-especificaciones-técnicas-del-dominio" class="nav-link" data-scroll-target="#especificaciones-técnicas-del-dominio"><span class="header-section-number">1.3</span> Especificaciones Técnicas del Dominio</a></li>
   <li><a href="#estrategia-de-descarga-local-y-normalización-cf-1.7" id="toc-estrategia-de-descarga-local-y-normalización-cf-1.7" class="nav-link" data-scroll-target="#estrategia-de-descarga-local-y-normalización-cf-1.7"><span class="header-section-number">1.4</span> Estrategia de Descarga Local y Normalización CF-1.7</a></li>
   </ul></li>
@@ -2357,8 +2357,8 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Authors</div>
     <div class="quarto-title-meta-contents">
-             <p>Ronaldo Anticona Guillen <a href="mailto:ronaldoag1007@gmail.com" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
-             <p>Harold Llauca Soto <a href="mailto:hllauca@gmail.com" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+             <p>Ronaldo Anticona Guillen (ronaldoag1007@gmail.com) </p>
+             <p>Harold Llauca Soto (hllauca@gmail.com) </p>
           </div>
   </div>
     
@@ -2379,19 +2379,19 @@ window.Quarto = {
 
 <section id="introducción-y-alcance" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introducción y Alcance</h1>
-<section id="rol-de-la-librería-basdcmip6pe" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="rol-de-la-librería-basdcmip6pe"><span class="header-section-number">1.1</span> Rol de la Librería <code>basdcmip6pe</code></h2>
+<section id="rol-de-la-librería-basdcmip6pe-en-r" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="rol-de-la-librería-basdcmip6pe-en-r"><span class="header-section-number">1.1</span> Rol de la Librería <code>basdcmip6pe</code> en R</h2>
 <p>El paquete <strong><code>basdcmip6pe</code></strong> (v0.2.0) es una librería cliente en R desarrollada específicamente para <strong>consultar, planificar, descargar y recortar espacialmente</strong> los archivos del producto hidroclimático <strong>BASD-CMIP6-PE</strong>. Es importante precisar que esta librería <strong>no genera proyecciones climáticas ni ejecuta algoritmos de ajuste de sesgo o reducción de escala estadística</strong>; su propósito es facilitar el acceso programático reproducible al repositorio oficial donde dicho conjunto de datos ya se encuentra publicado, automatizando la extracción por puntos o cuencas hidrográficas y estandarizando los archivos NetCDF resultantes bajo las convenciones <strong>CF-1.7</strong>.</p>
 </section>
-<section id="el-conjunto-de-datos-climáticos-basd-cmip6-pe" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="el-conjunto-de-datos-climáticos-basd-cmip6-pe"><span class="header-section-number">1.2</span> El Conjunto de Datos Climáticos BASD-CMIP6-PE</h2>
+<section id="datos-climáticos-basd-cmip6-pe" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="datos-climáticos-basd-cmip6-pe"><span class="header-section-number">1.2</span> Datos Climáticos BASD-CMIP6-PE</h2>
 <p><strong>BASD-CMIP6-PE</strong> (<em>Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador</em>) es un conjunto de datos grillados diarios de alta resolución (<code>0.1°</code>, ~10 km) elaborado en el <em>Potsdam Institute for Climate Impact Research</em> (PIK) dentro del proyecto <em>Brazil East Africa Peru India Climate Capacities</em> (<strong>B-EPICC</strong>), publicado en <em>GFZ Data Services</em> por Fernandez-Palomino et al. (2023; <a href="https://doi.org/10.5880/pik.2023.001">DOI: 10.5880/pik.2023.001</a>) y documentado científicamente en <em>Scientific Data</em> por Fernandez-Palomino et al. (2024; <a href="https://doi.org/10.1038/s41597-023-02863-z">DOI: 10.1038/s41597-023-02863-z</a>).</p>
 <p>De acuerdo con sus autores, la construcción y validación del producto se sustenta en los siguientes componentes metodológicos:</p>
 <ul>
-<li><strong>Modelos climáticos globales (10 GCM de CMIP6)</strong>: integra las simulaciones históricas (<code>1850–2014</code>) y proyecciones futuras (<code>2015–2100</code>) bajo tres trayectorias socioeconómicas compartidas (<code>SSP1-2.6</code>, <code>SSP3-7.0</code> y <code>SSP5-8.5</code>) de diez modelos: <code>CanESM5</code>, <code>IPSL-CM6A-LR</code>, <code>UKESM1-0-LL</code>, <code>CNRM-CM6-1</code>, <code>CNRM-ESM2-1</code>, <code>MIROC6</code>, <code>GFDL-ESM4</code>, <code>MRI-ESM2-0</code>, <code>MPI-ESM1-2-HR</code> y <code>EC-Earth3</code>.</li>
-<li><strong>Ajuste de sesgo y reducción de escala (<code>ISIMIP3BASD</code>)</strong>: las salidas originales de los GCM fueron procesadas mediante el método de ajuste de sesgo preservador de tendencias y reducción estadística de escala <strong>BASD</strong> (<em>Bias Adjustment and Statistical Downscaling</em>, implementado con el software <code>ISIMIP3BASD v2.5.1</code>; Lange, 2019, 2021), diseñado para corregir sesgos sistemáticos en distintos cuantiles preservando las señales de cambio climático y la representación de eventos extremos.</li>
-<li><strong>Bases observacionales regionales de referencia</strong>: para capturar la marcada variabilidad topográfica e hidroclimática de los Andes, la costa pacífica y la vertiente amazónica, el procedimiento utilizó como referencia observacional grillada el producto <strong>RAIN4PE</strong> para la precipitación diaria (Fernández-Palomino et al., 2022) y <strong>PISCO-temperatura</strong> para las temperaturas extremas y media del aire (Huerta et al., 2018).</li>
-<li><strong>Evaluación hidroclimática</strong>: Fernandez-Palomino et al. (2024) evaluaron el desempeño de <code>BASD-CMIP6-PE</code> tanto frente a observaciones meteorológicas como mediante modelación hidrológica en cuencas peruanas y ecuatorianas durante el período histórico. Sus resultados demostraron reducciones significativas del sesgo respecto a los GCM sin corregir en valores medios, extremos y regímenes estacionales, así como una adecuada simulación de caudales medios, bajos y altos para estudios de recursos hídricos, agricultura y extremos hidrológicos.</li>
+<li><p>Integra las simulaciones históricas (<code>1850–2014</code>) y proyecciones futuras (<code>2015–2100</code>) bajo tres trayectorias socioeconómicas compartidas (<code>SSP1-2.6</code>, <code>SSP3-7.0</code> y <code>SSP5-8.5</code>) de diez modelos: <code>CanESM5</code>, <code>IPSL-CM6A-LR</code>, <code>UKESM1-0-LL</code>, <code>CNRM-CM6-1</code>, <code>CNRM-ESM2-1</code>, <code>MIROC6</code>, <code>GFDL-ESM4</code>, <code>MRI-ESM2-0</code>, <code>MPI-ESM1-2-HR</code> y <code>EC-Earth3</code>.</p></li>
+<li><p>Las salidas originales de los GCM fueron procesadas mediante el método de ajuste de sesgo preservador de tendencias y reducción estadística de escala <strong>BASD</strong> (<em>Bias Adjustment and Statistical Downscaling</em>, implementado con el software <code>ISIMIP3BASD v2.5.1</code>; Lange, 2019, 2021), diseñado para corregir sesgos sistemáticos en distintos cuantiles preservando las señales de cambio climático y la representación de eventos extremos.</p></li>
+<li><p>Para capturar la marcada variabilidad topográfica e hidroclimática de los Andes, la costa pacífica y la vertiente amazónica, el procedimiento utilizó como referencia observacional grillada el producto <strong>RAIN4PE</strong> para la precipitación diaria (Fernández-Palomino et al., 2022) y <strong>PISCO-temperatura</strong> para las temperaturas extremas y media del aire (Huerta et al., 2018).</p></li>
+<li><p>Fernandez-Palomino et al. (2024) evaluaron el desempeño de <code>BASD-CMIP6-PE</code> tanto frente a observaciones meteorológicas como mediante modelación hidrológica en cuencas peruanas y ecuatorianas durante el período histórico. Sus resultados demostraron reducciones significativas del sesgo respecto a los GCM sin corregir en valores medios, extremos y regímenes estacionales, así como una adecuada simulación de caudales medios, bajos y altos para estudios de recursos hídricos, agricultura y extremos hidrológicos.</p></li>
 </ul>
 </section>
 <section id="especificaciones-técnicas-del-dominio" class="level2" data-number="1.3">
@@ -2412,9 +2412,7 @@ window.Quarto = {
 <h2 data-number="1.4" class="anchored" data-anchor-id="estrategia-de-descarga-local-y-normalización-cf-1.7"><span class="header-section-number">1.4</span> Estrategia de Descarga Local y Normalización CF-1.7</h2>
 <p>Durante el diseño de <code>basdcmip6pe</code> se evaluó la extracción directa de series puntuales mediante lecturas remotas parciales (<code>/vsicurl/</code> en GDAL). Si bien el servidor HTTP de PIK Potsdam soporta solicitudes parciales (<code>Accept-Ranges: bytes</code>), distribuye archivos NetCDF4 comprimidos convencionales y no cuenta con servicios OPeNDAP ni formatos orientados a la nube como Zarr. En consecuencia, reconstruir la serie diaria de una coordenada exige miles de peticiones HTTP individuales, elevando la latencia y ocasionando fallos del controlador GDAL en entornos Windows.</p>
 <p>Por este motivo, el paquete desacopla la consulta y planificación lógica de la transferencia física: descarga únicamente los bloques decenales requeridos verificando su tamaño remoto mediante cabeceras HTTP <code>HEAD</code>, ejecuta el recorte espacial en disco local y estandariza cada archivo exportado bajo las convenciones <strong>CF-1.7</strong>:</p>
-<p><span class="math display">\[\text{NetCDF Remoto (PIK Potsdam)} \longrightarrow \text{basdcmip6pe (Descarga + Recorte + CF-1.7)} \longrightarrow \text{NetCDF Local Interoperable}\]</span></p>
-<p>Al escribir el subconjunto, el motor interno limpia las etiquetas GDAL heredadas del archivo fuente —incluidos caracteres de unidades en codificación Latin-1 (<code>\xb0</code>) que originan errores de cadena multibyte en sesiones UTF-8 de R <span class="math inline">\(\ge\)</span> 4.2.0— y registra unidades ASCII puras compatibles con R (<code>terra</code>, <code>stars</code>), Python (<code>xarray</code>, <code>cf_xarray</code>), CDO, NCO y plataformas SIG.</p>
-<hr>
+<p><span class="math display">\[\text{NetCDF Remoto (PIK Potsdam)} \longrightarrow \text{basdcmip6pe (Descarga + Recorte + CF-1.7)} \longrightarrow \text{NetCDF local}\]</span></p>
 </section>
 </section>
 <section id="instalación-y-carga" class="level1" data-number="2">
@@ -2427,13 +2425,12 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;basdcmip6pe&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(basdcmip6pe)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;devtools&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>) <span class="sc">&amp;&amp;</span> <span class="fu">file.exists</span>(<span class="st">&quot;../DESCRIPTION&quot;</span>)) {</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> <span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;devtools&quot;</span>,<span class="at">quietly =</span> <span class="cn">TRUE</span>)<span class="sc">&amp;&amp;</span> <span class="fu">file.exists</span>(<span class="st">&quot;../DESCRIPTION&quot;</span>)) {</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  devtools<span class="sc">::</span><span class="fu">load_all</span>(<span class="st">&quot;..&quot;</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="st">&quot;Instale el paquete &#39;basdcmip6pe&#39; antes de compilar este documento.&quot;</span>)</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<hr>
 </section>
 <section id="flujo-de-trabajo-y-funcionalidades" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Flujo de Trabajo y Funcionalidades</h1>
@@ -2484,10 +2481,10 @@ window.Quarto = {
 </section>
 <section id="descarga-por-lotes-y-gestión-de-caché-basd_download" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="descarga-por-lotes-y-gestión-de-caché-basd_download"><span class="header-section-number">3.3</span> Descarga por Lotes y Gestión de Caché (<code>basd_download</code>)</h2>
-<p><code>basd_download()</code> ejecuta un objeto <code>basd_plan</code>. Antes de iniciar cada transferencia compara el tamaño del archivo local con el encabezado remoto <code>Content-Length</code> vía HTTP <code>HEAD</code> para omitir descargas completas previas. El argumento <code>keep_raw</code> define el manejo de los archivos regionales originales:</p>
+<p><code>basd_download()</code> ejecuta un objeto <code>basd_plan</code>. Antes de iniciar cada transferencia compara el tamaño del archivo local con el encabezado remoto <code>Content-Length</code> vía HTTP <code>HEAD</code> para omitir descargas completas previas. El argumento <code>keep_raw</code> define el manejo de los archivos locales originales:</p>
 <ul>
-<li><code>keep_raw = TRUE</code> <em>(valor por defecto)</em>: conserva tanto el archivo regional descargado como el subconjunto recortado (<code>cropped_...nc</code>).</li>
-<li><code>keep_raw = FALSE</code>: elimina el archivo regional una vez generado el subconjunto espacial, reduciendo el espacio ocupado en disco.</li>
+<li><code>keep_raw = TRUE</code> <em>(valor por defecto)</em>: conserva tanto el archivo local descargado como el subconjunto recortado (<code>cropped_...nc</code>).</li>
+<li><code>keep_raw = FALSE</code>: elimina el archivo local una vez generado el subconjunto espacial, reduciendo el espacio ocupado en disco.</li>
 </ul>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>res_mult <span class="ot">&lt;-</span> <span class="fu">basd_download</span>(plan_mult, <span class="at">keep_raw =</span> <span class="cn">TRUE</span>, <span class="at">overwrite =</span> <span class="cn">FALSE</span>)</span>
@@ -2554,7 +2551,6 @@ window.Quarto = {
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(plan_shp)</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>res_shp <span class="ot">&lt;-</span> <span class="fu">basd_download</span>(plan_shp, <span class="at">keep_raw =</span> <span class="cn">FALSE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<hr>
 </section>
 </section>
 <section id="procesamiento-local-con-basd_crop-y-verificación-cf-1.7" class="level1" data-number="4">
@@ -2607,7 +2603,7 @@ time (days) : 2015-01-01 to 2020-12-31 (2192 steps) </code></pre>
  * project     : Brazil East Africa Peru India Climate Capacities (B-EPICC)
  * references  : Fernandez-Palomino et al. (2023) &lt;https://doi.org/10.5880/pik.2023.001&gt; for BASD-CMIP6-PE dataset
  * source      : BASD-CMIP6-PE (PIK Potsdam, DOI: 10.5880/PIK.2023.001)
- * history     : 2026-11-27T23:10:51Z: Spatial subset (Point [lon:-80.6300, lat:-5.1900]) and CF-1.7 standardization by basdcmip6pe v0.2.0 (variable: pr)</code></pre>
+ * history     : 2026-11-27T23:18:40Z: Spatial subset (Point [lon:-80.6300, lat:-5.1900]) and CF-1.7 standardization by basdcmip6pe v0.2.0 (variable: pr)</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- ATRIBUTOS DE LA VARIABLE ---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2643,12 +2639,17 @@ time (days) : 2015-01-01 to 2020-12-31 (2192 steps) </code></pre>
 </div>
 </div>
 </div>
-<hr>
+<p>Resolución temporal: diaria (1850-2100)</p>
+<p>Resolución espacial: Perú / Ecuador - 0.1° (10km)</p>
+<p>Variable: Precipitation (pr), temperatura mínima (tasmin), temperatura media (tas), temperatura máxima(tasmax)</p>
+<p>Modelo: CanESM5, Escenario: SSP3-7.0, Variable: Precipitación</p>
+<p>NetCDF General</p>
+<p>/</p>
+<p>NetCDF en ámbito específico (Cuenca del río Piura)</p>
 </section>
 <section id="referencias" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
 <ul>
-<li>Anticona Guillen, R., &amp; Llauca Soto, H. (2026). <em>basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador</em> (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE</li>
 <li>Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., Blower, J., Caron, J., Signell, R., Bentley, P., Rappa, G., Höck, H., Pamment, A., Juckes, M., &amp; Raspaud, M. (2017). <em>NetCDF Climate and Forecast (CF) metadata conventions</em> (Version 1.7). CF Community. https://cfconventions.org/</li>
 <li>Fernández-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lobanova, A., Vega-Jácome, F., Lavado-Casimiro, W., Santini, W., Aybar-Camacho, C. L., &amp; Bronstert, A. (2022). A novel high-resolution gridded precipitation dataset for Peruvian and Ecuadorian watersheds: Development and hydrological evaluation. <em>Journal of Hydrometeorology</em>, <em>23</em>(3), 309–336. https://doi.org/10.1175/JHM-D-20-0285.1</li>
 <li>Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., &amp; Bronstert, A. (2023). <em>BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador</em> [Data set]. GFZ Data Services. https://doi.org/10.5880/pik.2023.001</li>

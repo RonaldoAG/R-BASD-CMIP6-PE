@@ -2,8 +2,8 @@
 title: "Descarga y Procesamiento Espacial del Producto Climático BASD-CMIP6-PE en R"
 subtitle: "Guía Técnica y Metodológica de la Librería basdcmip6pe (v0.2.0)"
 author:
-  - "Ronaldo Anticona Guillen"
-  - "Harold Llauca Soto"
+  - "Ronaldo Anticona Guillen (ronaldoag1007@gmail.com)"
+  - "Harold Llauca Soto (hllauca@gmail.com)"
 date: today
 toc-title: "Tabla de contenidos"
 format:
