@@ -13,7 +13,7 @@ Cualquier modificación debe preservar las especificaciones del conjunto de dato
 
 ## Flujo de Trabajo para Pull Requests
 
-1. Reportar defectos o proponer mejoras mediante un *issue* en GitHub incluyendo un ejemplo mínimo reproducible.
+1. Reportar defectos o proponer mejoras en [GitHub Issues](https://github.com/RonaldoAG/R-BASD-CMIP6-PE/issues) incluyendo un ejemplo mínimo reproducible.
 2. Crear una rama específica a partir de `main` y documentar cualquier cambio en funciones o argumentos con `roxygen2` (`devtools::document()`).
 3. Incorporar pruebas unitarias en `tests/testthat/`.
 4. Verificar que `devtools::check()` finalice sin errores ni advertencias antes de enviar el *Pull Request*.

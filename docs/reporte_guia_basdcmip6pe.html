@@ -2405,9 +2405,9 @@ window.Quarto = {
 <h1 data-number="2"><span class="header-section-number">2</span> Instalación y Carga</h1>
 <p>El paquete puede instalarse desde GitHub o cargarse directamente desde el directorio raíz del repositorio consolidado:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instalación desde GitHub (reemplazar USUARIO por la cuenta correspondiente):</span></span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Instalación desde GitHub:</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># if (!requireNamespace(&quot;devtools&quot;, quietly = TRUE)) install.packages(&quot;devtools&quot;)</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># devtools::install_github(&quot;USUARIO/BASD-CMIP6-PE-GITHUB&quot;)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># devtools::install_github(&quot;RonaldoAG/R-BASD-CMIP6-PE&quot;)</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">requireNamespace</span>(<span class="st">&quot;basdcmip6pe&quot;</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) {</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(basdcmip6pe)</span>
@@ -2591,7 +2591,7 @@ time (days) : 2015-01-01 to 2020-12-31 (2192 steps) </code></pre>
  * project     : Brazil East Africa Peru India Climate Capacities (B-EPICC)
  * references  : Fernandez-Palomino et al. (2023) &lt;https://doi.org/10.5880/pik.2023.001&gt; for BASD-CMIP6-PE dataset
  * source      : BASD-CMIP6-PE (PIK Potsdam, DOI: 10.5880/PIK.2023.001)
- * history     : 2026-11-27T19:14:43Z: Spatial subset (Point [lon:-80.6300, lat:-5.1900]) and CF-1.7 standardization by basdcmip6pe v0.2.0 (variable: pr)</code></pre>
+ * history     : 2026-11-27T19:42:30Z: Spatial subset (Point [lon:-80.6300, lat:-5.1900]) and CF-1.7 standardization by basdcmip6pe v0.2.0 (variable: pr)</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;</span><span class="sc">\n</span><span class="st">--- ATRIBUTOS DE LA VARIABLE ---</span><span class="sc">\n</span><span class="st">&quot;</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2632,11 +2632,11 @@ time (days) : 2015-01-01 to 2020-12-31 (2192 steps) </code></pre>
 <section id="referencias" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Referencias</h1>
 <ul>
-<li>Anticona Guillen, R., &amp; Llauca Soto, H. (2026). <em>basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador</em> (R package version 0.2.0).</li>
-<li>Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., et al. <em>NetCDF Climate and Forecast (CF) Metadata Conventions, Version 1.7</em>. <a href="https://cfconventions.org/" class="uri">https://cfconventions.org/</a></li>
-<li>Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., &amp; Rau, P. (2023). <em>BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador</em>. GFZ Data Services / PIK Potsdam. <a href="https://doi.org/10.5880/PIK.2023.001" class="uri">https://doi.org/10.5880/PIK.2023.001</a></li>
-<li>Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., Bronstert, A., Lavado-Casimiro, W., &amp; Santini, W. (2024). <em>High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE</em>. Scientific Data, 11, 34. <a href="https://doi.org/10.1038/s41597-023-02863-z" class="uri">https://doi.org/10.1038/s41597-023-02863-z</a></li>
-<li>Lange, S. (2019). <em>Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0)</em>. Geoscientific Model Development, 12(7), 3055–3070. <a href="https://doi.org/10.5194/gmd-12-3055-2019" class="uri">https://doi.org/10.5194/gmd-12-3055-2019</a></li>
+<li>Anticona Guillen, R., &amp; Llauca Soto, H. (2026). <em>basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador</em> (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE</li>
+<li>Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., Caron, J., Signell, R., Bentley, P., Rappa, G., Höck, H., Pamment, A., Juckes, M., Raspaud, M., Horne, R., Whiteaker, T., Blodgett, D., Zender, C., &amp; Hassell, D. (2017). <em>NetCDF Climate and Forecast (CF) metadata conventions</em> (Version 1.7). https://cfconventions.org/</li>
+<li>Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., &amp; Rau, P. (2023). <em>BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador</em> (Version 1.0) [Data set]. GFZ Data Services. https://doi.org/10.5880/PIK.2023.001</li>
+<li>Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., Bronstert, A., Lavado-Casimiro, W., &amp; Santini, W. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. <em>Scientific Data</em>, <em>11</em>(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z</li>
+<li>Lange, S. (2019). Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0). <em>Geoscientific Model Development</em>, <em>12</em>(7), 3055–3070. https://doi.org/10.5194/gmd-12-3055-2019</li>
 </ul>
 </section>
 

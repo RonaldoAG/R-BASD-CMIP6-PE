@@ -11,8 +11,8 @@ Programmatic access, temporal planning, cached batch downloading, and spatial su
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB}
-  \item Report bugs at \url{https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB/issues}
+  \item \url{https://github.com/RonaldoAG/R-BASD-CMIP6-PE}
+  \item Report bugs at \url{https://github.com/RonaldoAG/R-BASD-CMIP6-PE/issues}
 }
 
 }

@@ -1,21 +1,27 @@
-citHeader("To cite BASD-CMIP6-PE (basdcmip6pe) in publications, please cite both the R package and the BASD-CMIP6-PE climate dataset:")
+citHeader("To cite BASD-CMIP6-PE (basdcmip6pe) in publications (APA 7th ed.), please cite both the R package and the BASD-CMIP6-PE climate dataset:")
 
 bibentry(
-  bibtype = "Manual",
-  title   = "basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador",
-  author  = c(
+  bibtype     = "Manual",
+  title       = "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador",
+  author      = c(
     person("Ronaldo", "Anticona Guillen"),
     person("Harold", "Llauca Soto")
   ),
-  year    = "2026",
-  note    = "R package version 0.2.0",
-  url     = "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
+  year        = "2026",
+  note        = "(Version 0.2.0) [Computer software]",
+  url         = "https://github.com/RonaldoAG/R-BASD-CMIP6-PE",
+  textVersion = paste(
+    "Anticona Guillen, R., & Llauca Soto, H. (2026).",
+    "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador",
+    "(Version 0.2.0) [Computer software].",
+    "https://github.com/RonaldoAG/R-BASD-CMIP6-PE"
+  )
 )
 
 bibentry(
-  bibtype   = "Misc",
-  title     = "BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador",
-  author    = c(
+  bibtype     = "Misc",
+  title       = "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
+  author      = c(
     person("Carlos Antonio", "Fernandez-Palomino"),
     person("Fred F.", "Hattermann"),
     person("Valentina", "Krysanova"),
@@ -25,8 +31,16 @@ bibentry(
     person("Adrian", "Huerta"),
     person("Pedro", "Rau")
   ),
-  year      = "2023",
-  publisher = "GFZ Data Services / Potsdam Institute for Climate Impact Research (PIK)",
-  doi       = "10.5880/PIK.2023.001",
-  url       = "https://doi.org/10.5880/PIK.2023.001"
+  year        = "2023",
+  note        = "(Version 1.0) [Data set]",
+  publisher   = "GFZ Data Services",
+  doi         = "10.5880/PIK.2023.001",
+  url         = "https://doi.org/10.5880/PIK.2023.001",
+  textVersion = paste(
+    "Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S.,",
+    "Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023).",
+    "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
+    "(Version 1.0) [Data set]. GFZ Data Services.",
+    "https://doi.org/10.5880/PIK.2023.001"
+  )
 )

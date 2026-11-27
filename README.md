@@ -25,14 +25,14 @@ El paquete resuelve las limitaciones operativas asociadas al manejo directo del 
 
 ## Instalación
 
-Instalar el paquete desde GitHub empleando `devtools` o `remotes` *(reemplazar `USUARIO` por la cuenta de GitHub correspondiente una vez publicado el repositorio)*:
+Instalar el paquete directamente desde GitHub empleando `devtools` o `remotes`:
 
 ```r
 if (!requireNamespace("devtools", quietly = TRUE)) {
   install.packages("devtools")
 }
 
-devtools::install_github("USUARIO/BASD-CMIP6-PE-GITHUB")
+devtools::install_github("RonaldoAG/R-BASD-CMIP6-PE")
 ```
 
 En Linux y macOS se requieren las bibliotecas de sistema estándar empleadas por `terra`, `sf` y `ncdf4` (`GDAL`, `GEOS`, `PROJ`, `NetCDF` y `UDUNITS-2`).
@@ -89,9 +89,9 @@ El repositorio incluye guías técnicas y secuencias prácticas de análisis:
 
 ## Citación y licencia
 
-Para citar este software en trabajos académicos o técnicos, ejecute `citation("basdcmip6pe")` en R e incluya la referencia del conjunto de datos original:
+Para citar este software en trabajos académicos o técnicos (formato APA 7.ª edición), ejecute `citation("basdcmip6pe")` en R e incluya la referencia del conjunto de datos original:
 
-- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador* (R package version 0.2.0).
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador*. GFZ Data Services / PIK Potsdam. <https://doi.org/10.5880/PIK.2023.001>
+- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* (Version 1.0) [Data set]. GFZ Data Services. https://doi.org/10.5880/PIK.2023.001
 
 Este proyecto se distribuye bajo la **Licencia MIT**. Consulte [LICENSE.md](LICENSE.md) para el texto legal completo.

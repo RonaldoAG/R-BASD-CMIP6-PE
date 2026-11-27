@@ -1,19 +1,29 @@
 cff-version: 1.2.0
-message: "If you use BASD-CMIP6-PE (basdcmip6pe) in your research, please cite both this R package and the underlying climate dataset."
+message: "If you use this software in your research, please cite both the R package and the underlying BASD-CMIP6-PE dataset."
 type: software
-title: "BASD-CMIP6-PE (basdcmip6pe): Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador"
+title: "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador"
 version: 0.2.0
 date-released: "2026-11-27"
 license: MIT
-# Campo pendiente: reemplazar 'USUARIO' por la cuenta de GitHub donde se publique el repositorio
-repository-code: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
-url: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
+repository-code: "https://github.com/RonaldoAG/R-BASD-CMIP6-PE"
+url: "https://github.com/RonaldoAG/R-BASD-CMIP6-PE"
 authors:
   - family-names: "Anticona Guillen"
     given-names: "Ronaldo"
     email: "ronaldoag1007@gmail.com"
   - family-names: "Llauca Soto"
     given-names: "Harold"
+preferred-citation:
+  type: software
+  title: "basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador"
+  version: 0.2.0
+  year: 2026
+  url: "https://github.com/RonaldoAG/R-BASD-CMIP6-PE"
+  authors:
+    - family-names: "Anticona Guillen"
+      given-names: "Ronaldo"
+    - family-names: "Llauca Soto"
+      given-names: "Harold"
 keywords:
   - R
   - CMIP6
@@ -26,9 +36,12 @@ keywords:
   - downscaling
 references:
   - type: dataset
-    title: "BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador"
+    title: "BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador"
+    version: "1.0"
     doi: "10.5880/PIK.2023.001"
     year: 2023
+    institution:
+      name: "GFZ Data Services"
     authors:
       - family-names: "Fernandez-Palomino"
         given-names: "Carlos Antonio"

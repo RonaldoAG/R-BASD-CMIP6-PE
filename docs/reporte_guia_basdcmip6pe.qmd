@@ -62,9 +62,9 @@ El paquete puede instalarse desde GitHub o cargarse directamente desde el direct
 ```{r}
 #| label: instalacion
 #| eval: true
-# Instalación desde GitHub (reemplazar USUARIO por la cuenta correspondiente):
+# Instalación desde GitHub:
 # if (!requireNamespace("devtools", quietly = TRUE)) install.packages("devtools")
-# devtools::install_github("USUARIO/BASD-CMIP6-PE-GITHUB")
+# devtools::install_github("RonaldoAG/R-BASD-CMIP6-PE")
 
 if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
   library(basdcmip6pe)
@@ -266,8 +266,8 @@ points(-80.63, -5.19, pch = 19, col = "#c0392b", cex = 1.1)
 
 # Referencias
 
-- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador* (R package version 0.2.0).
-- Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., et al. *NetCDF Climate and Forecast (CF) Metadata Conventions, Version 1.7*. <https://cfconventions.org/>
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador*. GFZ Data Services / PIK Potsdam. <https://doi.org/10.5880/PIK.2023.001>
-- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., Bronstert, A., Lavado-Casimiro, W., & Santini, W. (2024). *High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE*. Scientific Data, 11, 34. <https://doi.org/10.1038/s41597-023-02863-z>
-- Lange, S. (2019). *Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0)*. Geoscientific Model Development, 12(7), 3055–3070. <https://doi.org/10.5194/gmd-12-3055-2019>
+- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
+- Eaton, B., Gregory, J., Drach, B., Taylor, K., Hankin, S., Caron, J., Signell, R., Bentley, P., Rappa, G., Höck, H., Pamment, A., Juckes, M., Raspaud, M., Horne, R., Whiteaker, T., Blodgett, D., Zender, C., & Hassell, D. (2017). *NetCDF Climate and Forecast (CF) metadata conventions* (Version 1.7). https://cfconventions.org/
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Lange, S., Rietbroek, R., Lavado-Casimiro, W., Huerta, A., & Rau, P. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* (Version 1.0) [Data set]. GFZ Data Services. https://doi.org/10.5880/PIK.2023.001
+- Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., Bronstert, A., Lavado-Casimiro, W., & Santini, W. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. *Scientific Data*, *11*(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z
+- Lange, S. (2019). Trend-preserving bias adjustment and statistical downscaling with ISIMIP3BASD (v1.0). *Geoscientific Model Development*, *12*(7), 3055–3070. https://doi.org/10.5194/gmd-12-3055-2019

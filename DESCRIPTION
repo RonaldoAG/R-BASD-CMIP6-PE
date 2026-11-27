@@ -24,8 +24,8 @@ Description: Programmatic access, temporal planning, cached batch downloading,
     watershed boundaries ('sf' and 'terra'), verify file integrity via HTTP
     HEAD requests, and export 'CF-1.7' compliant 'NetCDF' datasets.
 License: MIT + file LICENSE
-URL: https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB
-BugReports: https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB/issues
+URL: https://github.com/RonaldoAG/R-BASD-CMIP6-PE
+BugReports: https://github.com/RonaldoAG/R-BASD-CMIP6-PE/issues
 Depends:
     R (>= 4.2.0)
 Imports:
