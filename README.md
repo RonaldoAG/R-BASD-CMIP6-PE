@@ -91,7 +91,6 @@ El repositorio incluye guías técnicas y secuencias prácticas de análisis:
 
 Para citar este software en trabajos académicos o técnicos (formato APA 7.ª edición), ejecute `citation("basdcmip6pe")` en R e incluya las referencias del conjunto de datos y su artículo descriptivo:
 
-- Anticona Guillen, R., & Llauca Soto, H. (2026). *basdcmip6pe: Bias-adjusted CMIP6 daily climate data for Peru and Ecuador* (Version 0.2.0) [Computer software]. https://github.com/RonaldoAG/R-BASD-CMIP6-PE
 - Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2023). *BASD-CMIP6-PE: Bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador* [Data set]. GFZ Data Services. https://doi.org/10.5880/pik.2023.001
 - Fernandez-Palomino, C. A., Hattermann, F. F., Krysanova, V., Vega-Jácome, F., Menz, C., Gleixner, S., & Bronstert, A. (2024). High-resolution climate projection dataset based on CMIP6 for Peru and Ecuador: BASD-CMIP6-PE. *Scientific Data*, *11*(1), Article 34. https://doi.org/10.1038/s41597-023-02863-z
 
