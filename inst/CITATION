@@ -1,18 +1,21 @@
-citHeader("To cite basdcmip6pe in publications, please use both the package citation and the underlying BASD-CMIP6-PE dataset reference:")
+citHeader("To cite BASD-CMIP6-PE (basdcmip6pe) in publications, please cite both the R package and the BASD-CMIP6-PE climate dataset:")
 
 bibentry(
-  bibtype  = "Manual",
-  title    = "basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador",
-  author   = person("Ronaldo", "Anticona Guillen", email = "ronaldoag1007@gmail.com"),
-  year     = "2026",
-  note     = "R package version 0.2.0",
-  url      = "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
+  bibtype = "Manual",
+  title   = "basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador",
+  author  = c(
+    person("Ronaldo", "Anticona Guillen"),
+    person("Harold", "Llauca Soto")
+  ),
+  year    = "2026",
+  note    = "R package version 0.2.0",
+  url     = "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
 )
 
 bibentry(
-  bibtype  = "Misc",
-  title    = "BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador",
-  author   = c(
+  bibtype   = "Misc",
+  title     = "BASD-CMIP6-PE: Bias-Adjusted and Statistically Downscaled CMIP6 Projections over Peru and Ecuador",
+  author    = c(
     person("Carlos Antonio", "Fernandez-Palomino"),
     person("Fred F.", "Hattermann"),
     person("Valentina", "Krysanova"),
@@ -22,8 +25,8 @@ bibentry(
     person("Adrian", "Huerta"),
     person("Pedro", "Rau")
   ),
-  year     = "2023",
+  year      = "2023",
   publisher = "GFZ Data Services / Potsdam Institute for Climate Impact Research (PIK)",
-  doi      = "10.5880/PIK.2023.001",
-  url      = "https://doi.org/10.5880/PIK.2023.001"
+  doi       = "10.5880/PIK.2023.001",
+  url       = "https://doi.org/10.5880/PIK.2023.001"
 )

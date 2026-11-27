@@ -1,23 +1,19 @@
-# Contributing to basdcmip6pe
+# Guía de Contribución — BASD-CMIP6-PE
 
-Thank you for your interest in contributing to **`basdcmip6pe`**!
+Las contribuciones orientadas a corregir errores, optimizar el procesamiento geoespacial o ampliar las capacidades analíticas de `basdcmip6pe` son bienvenidas.
 
-## Scientific & Domain Standards
+## Criterios Técnicos del Dominio
 
-All contributions must preserve the scientific and technical standards of the **BASD-CMIP6-PE** product and **CF-1.7** conventions:
+Cualquier modificación debe preservar las especificaciones del conjunto de datos **BASD-CMIP6-PE** y de las convenciones **CF-1.7**:
 
-- **Spatial Domain**: Peru & Ecuador (`19°S` to `2°N`, `82°W` to `67°W`).
-- **Spatial Resolution**: `0.1°` (~10 km grid cells).
-- **Coordinate Reference System**: Strictly `EPSG:4326` (WGS84).
-- **Standardized Units (UDUNITS-2 ASCII)**: Precipitation (`pr`) in `mm`; Temperature (`tas`, `tasmax`, `tasmin`) in `degC`.
-- **Reproducibility**: Never introduce machine-specific absolute paths. Use `tempdir()` in tests/examples and `system.file(..., package = "basdcmip6pe")` for bundled data.
+- **Dominio geográfico**: Perú y Ecuador (`19°S` a `2°N`, `82°W` a `67°W`), resolución espacial de `0.1°` y frecuencia diaria.
+- **Sistema de referencia espacial**: `EPSG:4326` (WGS84).
+- **Unidades estandarizadas (UDUNITS-2 ASCII)**: `mm` para precipitación (`pr`) y `degC` para temperaturas (`tas`, `tasmax`, `tasmin`).
+- **Reproducibilidad**: No utilizar rutas locales absolutas; escribir salidas temporales en `tempdir()` y referenciar archivos de prueba con `system.file(..., package = "basdcmip6pe")`.
 
-## How to Contribute
+## Flujo de Trabajo para Pull Requests
 
-1. **Report Bugs**: Open an issue at [GitHub Issues](https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB/issues) *(replace `USUARIO` once published)* with a minimal reproducible example.
-2. **Propose Enhancements**: Open an issue describing the scientific use case before implementing major API changes.
-3. **Submit Pull Requests**:
-   - Fork the repository and create a descriptive feature branch.
-   - Document all functions and S3 methods using `roxygen2` (`devtools::document()`).
-   - Add unit tests under `tests/testthat/` covering new functionality and edge cases.
-   - Verify that `devtools::check()` completes with **0 errors, 0 warnings, and 0 notes** before opening a PR.
+1. Reportar defectos o proponer mejoras mediante un *issue* en GitHub incluyendo un ejemplo mínimo reproducible.
+2. Crear una rama específica a partir de `main` y documentar cualquier cambio en funciones o argumentos con `roxygen2` (`devtools::document()`).
+3. Incorporar pruebas unitarias en `tests/testthat/`.
+4. Verificar que `devtools::check()` finalice sin errores ni advertencias antes de enviar el *Pull Request*.

@@ -4,9 +4,9 @@
 \name{basdcmip6pe-package}
 \alias{basdcmip6pe}
 \alias{basdcmip6pe-package}
-\title{basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador}
+\title{basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador}
 \description{
-Programmatic discovery, temporal planning, batch downloading, and spatial subsetting of bias-adjusted and statistically downscaled daily CMIP6 climate projections for Peru and Ecuador (BASD-CMIP6-PE; \doi{10.5880/PIK.2023.001}). Provides an object-oriented S3 pipeline ('basd_catalog', 'basd_plan', 'basd_download', and 'basd_crop') that abstracts server-side file chunking, supports spatial boundaries in Shapefile, GeoPackage, 'sf', and 'terra' vector or point coordinate formats, manages HTTP HEAD caching to prevent redundant data transfers, and standardizes exported 'NetCDF' files to 'CF-1.7' conventions.
+Programmatic access, temporal planning, cached batch downloading, and spatial subsetting of daily bias-adjusted and statistically downscaled CMIP6 climate projections for Peru and Ecuador (BASD-CMIP6-PE; \doi{10.5880/PIK.2023.001}). Implements an S3 workflow ('basd_catalog', 'basd_plan', 'basd_download', and 'basd_crop') to resolve multi-decadal server files, extract hydroclimatic series by point coordinates or watershed boundaries ('sf' and 'terra'), verify file integrity via HTTP HEAD requests, and export 'CF-1.7' compliant 'NetCDF' datasets.
 }
 \seealso{
 Useful links:
@@ -18,6 +18,11 @@ Useful links:
 }
 \author{
 \strong{Maintainer}: Ronaldo Anticona Guillen \email{ronaldoag1007@gmail.com}
+
+Authors:
+\itemize{
+  \item Harold Llauca Soto
+}
 
 }
 \keyword{internal}

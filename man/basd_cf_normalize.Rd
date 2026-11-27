@@ -9,21 +9,15 @@ basd_cf_normalize(r, var)
 \arguments{
 \item{r}{A \code{SpatRaster} to normalize.}
 
-\item{var}{Character. Variable name key in the CF registry
-(one of \code{"pr"}, \code{"tas"}, \code{"tasmax"}, \code{"tasmin"}).}
+\item{var}{Character. Variable key in the CF registry
+(\code{"pr"}, \code{"tas"}, \code{"tasmax"}, or \code{"tasmin"}).}
 }
 \value{
 The normalized \code{SpatRaster}, ready for \code{terra::writeCDF()}.
 }
 \description{
-Applies a complete CF-1.7 output standardization to a SpatRaster before
-writing to NetCDF:
-\enumerate{
-  \item Clears all inherited provider metadata (GDAL domain tags / metags)
-        that may contain non-portable encodings (e.g. Latin-1 degree symbol)
-  \item Applies verified CF standard_name, long_name, and UDUNITS-2 units
-        from the package's internal CF registry
-  \item Validates that the result is ready for cross-platform NetCDF writing
-}
+Prepares a \code{SpatRaster} for NetCDF export by clearing inherited GDAL
+domain tags with platform-dependent encodings, assigning UDUNITS-2 ASCII
+units and CF long names, and validating spatial and temporal metadata.
 }
 \keyword{internal}

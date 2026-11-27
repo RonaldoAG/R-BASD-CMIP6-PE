@@ -1,22 +1,14 @@
-# Output Standardization: CF-Conventions Output Normalization Engine
-# basd_cf_normalize() converts a SpatRaster from any source into a CF-1.7
-# compliant object, ready for terra::writeCDF().
+# CF-1.7 Output Normalization Functions
 
 #' Normalize a SpatRaster to CF-1.7 Standards
 #'
-#' Applies a complete CF-1.7 output standardization to a SpatRaster before
-#' writing to NetCDF:
-#' \enumerate{
-#'   \item Clears all inherited provider metadata (GDAL domain tags / metags)
-#'         that may contain non-portable encodings (e.g. Latin-1 degree symbol)
-#'   \item Applies verified CF standard_name, long_name, and UDUNITS-2 units
-#'         from the package's internal CF registry
-#'   \item Validates that the result is ready for cross-platform NetCDF writing
-#' }
+#' Prepares a \code{SpatRaster} for NetCDF export by clearing inherited GDAL
+#' domain tags with platform-dependent encodings, assigning UDUNITS-2 ASCII
+#' units and CF long names, and validating spatial and temporal metadata.
 #'
 #' @param r   A \code{SpatRaster} to normalize.
-#' @param var Character. Variable name key in the CF registry
-#'            (one of \code{"pr"}, \code{"tas"}, \code{"tasmax"}, \code{"tasmin"}).
+#' @param var Character. Variable key in the CF registry
+#'            (\code{"pr"}, \code{"tas"}, \code{"tasmax"}, or \code{"tasmin"}).
 #' @return    The normalized \code{SpatRaster}, ready for \code{terra::writeCDF()}.
 #'
 #' @keywords internal
@@ -32,25 +24,24 @@ basd_cf_normalize <- function(r, var) {
     return(r)
   }
 
-  # Step 1 — Clear all inherited GDAL-domain metadata tags.
+  # Clear inherited GDAL domain metadata tags that may contain non-UTF-8 bytes
   tryCatch(
     terra::metags(r) <- NULL,
     error = function(e) NULL
   )
 
-  # Step 2 — Apply CF-verified, pure-ASCII units (UDUNITS-2 compliant).
+  # Assign UDUNITS-2 ASCII units ("mm" or "degC")
   tryCatch(
     terra::units(r) <- cf$units,
     error = function(e) NULL
   )
 
-  # Step 3 — Apply CF long_name (human-readable description).
+  # Assign CF long_name description
   tryCatch(
     terra::longnames(r) <- cf$long_name,
     error = function(e) NULL
   )
 
-  # Step 4 — Internal validation: check the result is safe for writing.
   basd_cf_validate(r, var, cf)
 
   r
@@ -58,9 +49,9 @@ basd_cf_normalize <- function(r, var) {
 
 #' Internal Validation Gate Before NetCDF Writing
 #'
-#' Checks that a normalized SpatRaster meets the minimum conditions for
-#' producing a valid CF-1.7 NetCDF file. Logs warnings for any violations
-#' without halting execution.
+#' Verifies CRS definition, unit consistency, time axis presence, layer count,
+#' and ASCII unit encoding on a normalized \code{SpatRaster}, emitting warnings
+#' without interrupting execution.
 #'
 #' @param r   A normalized \code{SpatRaster}.
 #' @param var Character. Variable name.
@@ -132,10 +123,10 @@ basd_cf_validate <- function(r, var, cf) {
 #' Build CF Global Attributes Vector for terra::writeCDF()
 #'
 #' Constructs the \code{atts} argument for \code{terra::writeCDF()} from the package's
-#' CF global attributes registry, adding a dynamic ISO 8601 history entry.
+#' CF global attributes registry, appending an ISO 8601 provenance entry in \code{history}.
 #'
 #' @param var          Character. Variable name (e.g. \code{"tas"}).
-#' @param spatial_desc Character. Human-readable description of the spatial subset.
+#' @param spatial_desc Character. Description of the spatial subset.
 #'
 #' @return A character vector of \code{"key=value"} pairs for \code{terra::writeCDF(atts = ...)}.
 #'
@@ -144,7 +135,7 @@ basd_cf_global_atts <- function(var = "", spatial_desc = "") {
   global <- basd_get_config("cf_global_attrs")
 
   history_entry <- sprintf(
-    "%s: Spatial subset (%s) and CF-1.7 output standardization by basdcmip6pe v0.2.0 (variable: %s)",
+    "%s: Spatial subset (%s) and CF-1.7 standardization by basdcmip6pe v0.2.0 (variable: %s)",
     format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"),
     if (nzchar(spatial_desc)) spatial_desc else "spatial subset",
     if (nzchar(var)) var else "unknown"
@@ -158,9 +149,8 @@ basd_cf_global_atts <- function(var = "", spatial_desc = "") {
 
 #' Post-Process NetCDF File to Inject CF Variable Attributes
 #'
-#' Opens the written NetCDF file and writes variable-level CF attributes
-#' (\code{standard_name}, \code{long_name}, \code{cell_methods}) directly
-#' via \code{ncdf4::ncatt_put}.
+#' Writes variable-level CF attributes (\code{standard_name}, \code{long_name},
+#' \code{cell_methods}) directly via \code{ncdf4::ncatt_put}.
 #'
 #' @param output_path Path to the NetCDF file created by \code{terra::writeCDF()}.
 #' @param var         Variable name (e.g. \code{"tas"}, \code{"pr"}).

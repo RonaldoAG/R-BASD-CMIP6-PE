@@ -1,26 +1,28 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite both the R package and the underlying BASD-CMIP6-PE dataset."
+message: "If you use BASD-CMIP6-PE (basdcmip6pe) in your research, please cite both this R package and the underlying climate dataset."
 type: software
-title: "basdcmip6pe: Bias-Adjusted CMIP6 Daily Climate Data Downloader for Peru and Ecuador"
+title: "BASD-CMIP6-PE (basdcmip6pe): Bias-Adjusted CMIP6 Daily Climate Data for Peru and Ecuador"
 version: 0.2.0
 date-released: "2026-11-27"
 license: MIT
-# PENDIENTE: Reemplazar 'USUARIO' por tu usuario oficial de GitHub al publicar
+# Campo pendiente: reemplazar 'USUARIO' por la cuenta de GitHub donde se publique el repositorio
 repository-code: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
 url: "https://github.com/USUARIO/BASD-CMIP6-PE-GITHUB"
 authors:
   - family-names: "Anticona Guillen"
     given-names: "Ronaldo"
     email: "ronaldoag1007@gmail.com"
+  - family-names: "Llauca Soto"
+    given-names: "Harold"
 keywords:
   - R
   - CMIP6
-  - climate-change
+  - hydroclimatology
+  - hydrology
   - Peru
   - Ecuador
   - NetCDF
   - CF-conventions
-  - hydrology
   - downscaling
 references:
   - type: dataset

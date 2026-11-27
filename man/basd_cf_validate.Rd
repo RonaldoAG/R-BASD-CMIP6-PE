@@ -17,8 +17,8 @@ basd_cf_validate(r, var, cf)
 Invisibly returns \code{TRUE}.
 }
 \description{
-Checks that a normalized SpatRaster meets the minimum conditions for
-producing a valid CF-1.7 NetCDF file. Logs warnings for any violations
-without halting execution.
+Verifies CRS definition, unit consistency, time axis presence, layer count,
+and ASCII unit encoding on a normalized \code{SpatRaster}, emitting warnings
+without interrupting execution.
 }
 \keyword{internal}

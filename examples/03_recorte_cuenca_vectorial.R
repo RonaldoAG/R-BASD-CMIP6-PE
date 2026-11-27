@@ -1,7 +1,8 @@
-# ==============================================================================
-# EJEMPLO 03: Recorte Espacial por Cuenca Hidrográfica (.shp / sf / SpatVector)
-# Paquete: basdcmip6pe (v0.2.0)
-# ==============================================================================
+# ------------------------------------------------------------------------------
+# Proyecto : BASD-CMIP6-PE (paquete R: basdcmip6pe)
+# Autores  : Ronaldo Anticona Guillen y Harold Llauca Soto
+# Ejemplo 3: Recorte espacial por cuenca hidrográfica (.shp y objeto sf)
+# ------------------------------------------------------------------------------
 
 if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
   library(basdcmip6pe)
@@ -9,13 +10,12 @@ if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
   devtools::load_all(".")
 }
 
-# Localizar el shapefile de la cuenca Piura incluido en el paquete
 shp_piura <- system.file("extdata", "shp", "piuravf_wgs.shp", package = "basdcmip6pe")
 stopifnot(nzchar(shp_piura), file.exists(shp_piura))
 
 out_dir <- file.path(tempdir(), "basd_ejemplo_03")
 
-# 1. Planificación pasando directamente la ruta al archivo .shp
+# 1. Planificación mediante ruta a archivo Shapefile
 plan_cuenca <- basd_plan(
   models      = "GFDL-ESM4",
   scenarios   = "ssp370",
@@ -26,7 +26,7 @@ plan_cuenca <- basd_plan(
 )
 print(plan_cuenca)
 
-# 2. Planificación pasando un objeto sf en memoria
+# 2. Planificación mediante geometría sf en memoria
 cuenca_sf <- sf::st_read(shp_piura, quiet = TRUE)
 plan_cuenca_sf <- basd_plan(
   models      = "GFDL-ESM4",
@@ -38,5 +38,5 @@ plan_cuenca_sf <- basd_plan(
 )
 print(plan_cuenca_sf)
 
-# Para ejecutar la descarga y recorte por cuenca, descomente:
-# res_cuenca <- basd_download(plan_cuenca, keep_raw = TRUE)
+# Ejecución opcional de la descarga y recorte por polígono:
+# res_cuenca <- basd_download(plan_cuenca, keep_raw = FALSE)

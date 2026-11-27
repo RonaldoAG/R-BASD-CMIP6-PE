@@ -9,13 +9,13 @@ basd_cf_global_atts(var = "", spatial_desc = "")
 \arguments{
 \item{var}{Character. Variable name (e.g. \code{"tas"}).}
 
-\item{spatial_desc}{Character. Human-readable description of the spatial subset.}
+\item{spatial_desc}{Character. Description of the spatial subset.}
 }
 \value{
 A character vector of \code{"key=value"} pairs for \code{terra::writeCDF(atts = ...)}.
 }
 \description{
 Constructs the \code{atts} argument for \code{terra::writeCDF()} from the package's
-CF global attributes registry, adding a dynamic ISO 8601 history entry.
+CF global attributes registry, appending an ISO 8601 provenance entry in \code{history}.
 }
 \keyword{internal}

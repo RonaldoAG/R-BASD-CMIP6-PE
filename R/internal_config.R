@@ -1,4 +1,4 @@
-# Centralized Configuration Management
+# Centralized Configuration and CF-1.7 Metadata Registry
 .basd_config_env <- new.env(parent = emptyenv())
 
 .basd_config_env$base_url <- "https://www.pik-potsdam.de/data/doi/10.5880/PIK.2023.001/BASD-CMIP6-PE/daily/"
@@ -9,7 +9,7 @@
 .basd_config_env$default_crs <- "EPSG:4326"
 .basd_config_env$log_level <- "INFO"
 
-# BASD-CMIP6-PE Product Domain Metadata (Peru & Ecuador domain)
+# BASD-CMIP6-PE geographic domain (Peru and Ecuador)
 .basd_config_env$domain <- list(
   xmin = -82.0,
   xmax = -67.0,
@@ -25,11 +25,7 @@
   )
 )
 
-# CF-Conventions Metadata Registry
-# Source of truth for all NetCDF output attributes produced by basdcmip6pe.
-# Standard names verified against CF Standard Name Table v85 (https://cfconventions.org).
-# Units verified against UDUNITS-2 database (https://www.unidata.ucar.edu/software/udunits/).
-# All strings are pure ASCII to guarantee cross-platform compatibility.
+# Variable-level CF Standard Name Table (v85) and UDUNITS-2 ASCII definitions
 .basd_config_env$cf_metadata <- list(
   pr = list(
     units         = "mm",
@@ -61,8 +57,7 @@
   )
 )
 
-# CF Global Attributes written to every output NetCDF
-# Conventions: CF-1.7 is the honest minimum given we write crs_wkt (introduced in CF-1.7).
+# Global CF-1.7 attributes written to exported NetCDF files
 .basd_config_env$cf_global_attrs <- list(
   Conventions = "CF-1.7",
   title       = "BASD-CMIP6-PE: bias-adjusted and statistically downscaled CMIP6 projections over Peru and Ecuador",
@@ -72,10 +67,10 @@
   contact     = "B-EPICC hydrology team <palomino@pik-potsdam.de> <cafpxl@gmail.com>",
   references  = "Fernandez-Palomino et al. (2023) <https://doi.org/10.5880/pik.2023.001> for BASD-CMIP6-PE dataset",
   source      = "BASD-CMIP6-PE (PIK Potsdam, DOI: 10.5880/PIK.2023.001)",
-  comment     = "Spatially subsetted and CF-1.7 normalized by the basdcmip6pe R package v0.2.0 for maximum cross-platform interoperability."
+  comment     = "Spatially subsetted and standardized to CF-1.7 by the basdcmip6pe R package (v0.2.0)."
 )
 
-# Retrieve Centralized Package Configuration
+# Retrieve package configuration option
 basd_get_config <- function(key = NULL) {
   if (is.null(key)) {
     return(as.list(.basd_config_env))
@@ -86,7 +81,7 @@ basd_get_config <- function(key = NULL) {
   get(key, envir = .basd_config_env, inherits = FALSE)
 }
 
-# Set Package Configuration Option
+# Set package configuration option
 basd_set_config <- function(key, value) {
   assign(key, value, envir = .basd_config_env)
   invisible(value)

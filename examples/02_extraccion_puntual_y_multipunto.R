@@ -1,7 +1,8 @@
-# ==============================================================================
-# EJEMPLO 02: Extracción en Coordenada Única y Múltiples Estaciones
-# Paquete: basdcmip6pe (v0.2.0)
-# ==============================================================================
+# ------------------------------------------------------------------------------
+# Proyecto : BASD-CMIP6-PE (paquete R: basdcmip6pe)
+# Autores  : Ronaldo Anticona Guillen y Harold Llauca Soto
+# Ejemplo 2: Planificación para coordenada única y red de estaciones
+# ------------------------------------------------------------------------------
 
 if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
   library(basdcmip6pe)
@@ -11,7 +12,7 @@ if (requireNamespace("basdcmip6pe", quietly = TRUE)) {
 
 out_dir <- file.path(tempdir(), "basd_ejemplo_02")
 
-# A. Planificación para una coordenada puntual única (Piura: WGS84 EPSG:4326)
+# A. Estación individual en coordenadas geográficas WGS84 (EPSG:4326)
 plan_piura <- basd_plan(
   models    = "GFDL-ESM4",
   scenarios = "ssp370",
@@ -23,7 +24,7 @@ plan_piura <- basd_plan(
 )
 print(plan_piura)
 
-# B. Planificación para una red de estaciones meteorológicas con máscara NA
+# B. Red de estaciones con enmascaramiento NA de celdas no coincidentes
 estaciones <- data.frame(
   estacion = c("Piura", "Lima", "Cusco"),
   lon      = c(-80.63, -77.04, -71.96),
@@ -41,6 +42,6 @@ plan_estaciones <- basd_plan(
 )
 print(plan_estaciones)
 
-# Para ejecutar la transferencia y recorte real, descomente:
+# Ejecución opcional de la transferencia y recorte:
 # res_piura      <- basd_download(plan_piura, keep_raw = FALSE)
 # res_estaciones <- basd_download(plan_estaciones, keep_raw = FALSE)

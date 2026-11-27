@@ -15,8 +15,7 @@ basd_cf_post_write_atts(output_path, var)
 Logical. \code{TRUE} on success, \code{FALSE} otherwise.
 }
 \description{
-Opens the written NetCDF file and writes variable-level CF attributes
-(\code{standard_name}, \code{long_name}, \code{cell_methods}) directly
-via \code{ncdf4::ncatt_put}.
+Writes variable-level CF attributes (\code{standard_name}, \code{long_name},
+\code{cell_methods}) directly via \code{ncdf4::ncatt_put}.
 }
 \keyword{internal}
