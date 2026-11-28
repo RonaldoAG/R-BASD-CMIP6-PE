@@ -1,5 +1,11 @@
 url: https://ronaldoag.github.io/R-BASD-CMIP6-PE/
 
+authors:
+  Ronaldo Anticona Guillen:
+    href: https://github.com/RonaldoAG
+  Harold Llauca Soto:
+    href: https://github.com/hllauca
+
 template:
   bootstrap: 5
   params:
